@@ -1,0 +1,50 @@
+#!/bin/bash
+# Splash 1.8.0 con Qwen4-35B-A3B. Desde el 10 de diciembre de 2026 (noche) sirve por defecto Ora 3.5bpw;
+# MODELO=ista sirve el IQ3_XXS de ISTA, el anterior, con los mismos ajustes (ver ~/models/CONFIG-ISTA.md).
+# Desde el 10 de diciembre de 2026 escucha en el mismo puerto (8091) y con el mismo nombre de modelo (qwen4) que
+# llama.cpp (~/models/servir-qwen4.sh): los clientes tienen una sola entrada y solo puede haber un motor en marcha.
+#   bash ~/models/splash/servir-splash.sh          arranca en primer plano (Ctrl+C para parar)
+#   bash ~/models/splash/servir-splash.sh parar    para el servidor del puerto
+# Variables: MODELO (ora, o ista), PUERTO (8091; otro puerto, por ejemplo 8092, sirve para medir sin tocar los clientes), MEM (16G), CTX (64K; también 128K), KV (nvfp4), VISION=0,
+#   ESFUERZO (high, low, xhigh, o off = no razona nunca), SINCRONIZAR=0 (no ajustar el contexto de los clientes).
+# Lo demás se pasa a splash serve.
+set -euo pipefail
+R="$HOME/models/splash"
+G="$HOME/models/gguf/Qwen4-35B-A3B-ISTA-GSQ-RCO"
+PUERTO="${PUERTO:-8091}"
+pid() { lsof -nP -iTCP:"$PUERTO" -sTCP:LISTEN -t 2>/dev/null | head -1 || true; }
+if [ "${1:-}" = "parar" ]; then
+  P=$(pid); [ -z "$P" ] && { echo "no hay nada en el puerto $PUERTO"; exit 0; }
+  kill -INT "$P"; for _ in $(seq 1 40); do [ -z "$(pid)" ] && { echo "parado (pid $P)"; exit 0; }; sleep 1; done
+  echo "sigue vivo; prueba: kill $P"; exit 1
+fi
+[ -n "$(pid)" ] && { echo "ya hay un servidor en el puerto $PUERTO (llama.cpp o Splash): páralo antes" >&2; exit 1; }
+case "${MODELO:-ora}" in
+  ora)  ID="oracomputing/Qwen4-35B-A3B-Ora-GGUF:3.5bpw"; D="$HOME/models/gguf/Qwen4-35B-A3B-Ora-3.5bpw"; F="$D/Qwen4-35B-A3B-Ora-3.5bpw-00001-of-00002.gguf" ;;
+  ista) ID="ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS"; D="$G"; F="$G/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
+        [ -f "$F" ] || { echo "ISTA no está instalado: ver ~/models/CONFIG-ISTA.md" >&2; exit 1; } ;;
+  *) echo "MODELO=ora|ista" >&2; exit 1 ;;
+esac
+args=(serve --model "$ID"
+  --model-dir "$F"
+  # Responde como «qwen4», igual que llama.cpp; «qwen4-splash» se acepta por las sesiones del 9 y 10 de diciembre.
+  --served-model-name qwen4 --served-model-name qwen4-splash --announce-served-name --port "$PUERTO"
+  --max-memory "${MEM:-16G}" --max-context "${CTX:-64K}" --kv-format "${KV:-nvfp4}"
+  --persistent-cache --cache-dir "$R/prefix-cache"
+  # El mismo muestreo que llama.cpp para las peticiones que no lo indican (Splash usaría temperatura 1,0).
+  --sampling-default temperature=0.6 --sampling-default top_p=0.95 --sampling-default top_k=20)
+# off: el servidor fuerza «sin razonar» en todas las peticiones; los demás valores son solo el nivel por defecto.
+if [ "${ESFUERZO:-high}" = "off" ]; then args+=(--reasoning-effort none); else args+=(--default-reasoning-effort "${ESFUERZO:-high}"); fi
+# El proyector de visión es el mismo archivo para los dos modelos (el BF16 publicado por ISTA), pero cada uno usa la
+# copia de su carpeta, para que Ora no dependa de la de ISTA.
+if [ "${VISION:-1}" = "1" ]; then args+=(--mmproj "$D/mmproj-Qwen4-35B-A3B-BF16.gguf"); fi
+# Cuando el servidor responda, ajusta el contexto de los clientes al real.
+if [ "$PUERTO" = "8091" ] && [ "${SINCRONIZAR:-1}" = "1" ]; then
+  ( for _ in $(seq 1 300); do
+      [ "$(curl -s -o /dev/null -w '%{http_code}' -m 2 "http://127.0.0.1:$PUERTO/ready" || true)" = "200" ] && break
+      sleep 1
+    done
+    { echo "== $(date '+%Y-%m-%d %H:%M:%S') splash"; /usr/bin/python3 -I "$HOME/models/ajustar-contexto.py"; } >> "$HOME/models/ajustar-contexto.log" 2>&1
+  ) </dev/null >/dev/null 2>&1 &
+fi
+exec "$R/splash" "${args[@]}" "$@"

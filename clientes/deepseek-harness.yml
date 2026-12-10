@@ -1,0 +1,39 @@
+# Va dentro de la entrada «llm-pi-ai» de ~/.dsh/profiles/desktop/cordis.patch.yml, en config.providers:
+      # Qwen4-35B-A3B local, servido por Splash o por llama.cpp en el mismo puerto. Guía: ~/models/LEEME.md
+      llamacpp:
+        displayName: Qwen4 (local)
+        api: openai-completions
+        baseURL: http://127.0.0.1:8091/v1
+        # llama-server no pide clave, pero el cliente no envía nada sin clave o sin esta cabecera.
+        headers:
+          Authorization: Bearer local
+        reasoning: high
+        # Leer un prompt largo puede tardar minutos sin que llegue nada.
+        streamIdleTimeoutMs: 600000
+        compat:
+          supportsDeveloperRole: false
+          supportsStore: false
+          maxTokensField: max_tokens
+          # El nivel de razonamiento viaja como argumentos de la plantilla del modelo.
+          thinkingFormat: chat-template
+          chatTemplateKwargs:
+            enable_thinking:
+              $var: thinking.enabled
+            reasoning_effort:
+              $var: thinking.effort
+        models:
+          - id: qwen4
+            name: Qwen4 (local)
+            # No es el contexto real: la compactación reserva siempre 65.536 + 8.192 tokens, así que se declara
+            # 0,75 x contexto real + 73.728 para que compacte al 75 % del real. Lo ajusta solo
+            # ~/models/ajustar-contexto.py al arrancar el servidor (122.880 con 64K, 172.032 con 128K).
+            contextWindow: 172032
+            maxTokens: 8192
+            input: [ text, image ]
+            # Los cuatro niveles que admite la plantilla de Qwen4.
+            reasoningEfforts:
+              off: "off"
+              low: low
+              high: high
+              xhigh: xhigh
+

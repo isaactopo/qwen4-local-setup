@@ -1,0 +1,49 @@
+{
+  "user-models.json: models[]": {
+    "slug": "llamacpp/qwen4",
+    "gatewayModel": "llamacpp-qwen4",
+    "compHash": "llamacpp-qwen4-user-v1",
+    "upstreamModel": "qwen4",
+    "provider": "llamacpp",
+    "listed": true,
+    "displayName": "Qwen4 (local)",
+    "description": "Qwen4-35B-A3B IQ3_XXS en este Mac, con Splash o llama.cpp. Arrancalo antes desde la app Qwen4 de la barra de menus.",
+    "priority": 100,
+    "defaultEffort": "high",
+    "reasoningLevels": [
+      {
+        "effort": "low",
+        "description": "Quick reasoning"
+      },
+      {
+        "effort": "high",
+        "description": "Deep reasoning"
+      },
+      {
+        "effort": "xhigh",
+        "description": "Extended reasoning"
+      }
+    ],
+    "contextWindow": 131072,
+    "autoCompact": 104000,
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "supportsApplyPatchTool": false,
+    "multiAgentVersion": "v1",
+    "searchTool": {
+      "mode": "standalone"
+    }
+  },
+  "generic-providers.json: providers[]": {
+    "id": "llamacpp",
+    "displayName": "Qwen4 (local)",
+    "description": "Qwen4-35B-A3B en este Mac, con Splash o llama.cpp. Hay que arrancarlo antes desde la app Qwen4.",
+    "baseUrl": "http://127.0.0.1:8091/v1",
+    "adapter": "openai-chat",
+    "headers": {},
+    "allowPrivate": true,
+    "enabled": true
+  }
+}

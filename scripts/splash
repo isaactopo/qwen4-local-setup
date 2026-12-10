@@ -1,0 +1,10 @@
+#!/bin/sh
+# Splash 1.8.0 de prueba (9 de diciembre de 2026), aparte de llama.cpp. No toca ~/models/servir-qwen4.sh ni el puerto 8091.
+# Todo lo que escribe queda en ~/models/splash, salvo los registros de servidores en marcha, que Splash guarda siempre
+# en ~/Library/Application Support/Splash/runtime.
+R="$HOME/models/splash"
+export SPLASH_DATA_DIR="$R/data"
+export HF_HUB_CACHE="$R/hf"
+export HF_HUB_DISABLE_TELEMETRY=1
+export PYTHONDONTWRITEBYTECODE=1
+exec "$R/splash-1.8.0-arm64-macos26/python/bin/python3" -s -u "$R/splash-1.8.0-arm64-macos26/install/launcher.py" "$@"

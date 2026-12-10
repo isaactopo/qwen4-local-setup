@@ -1,0 +1,31 @@
+{
+  "config.json: connections.<ID>": {
+    "name": "Qwen4 (local)",
+    "config": {
+      "provider": "openai-chat",
+      "reasoning_effort": "high",
+      "model": "qwen4",
+      "api_base": "http://127.0.0.1:8091/v1",
+      "auth": "none",
+      "api_key_env": "FREEHAND_CONNECTION_<ID>_API_KEY",
+      "context_window": 131072,
+      "max_output_tokens": 8192
+    },
+    "models": [
+      "qwen4"
+    ]
+  },
+  "models.json: models.qwen4": {
+    "display_name": "Qwen4 (local)",
+    "context_window": 131072,
+    "input_modalities": [
+      "text",
+      "image"
+    ]
+  },
+  "models.json: efforts": {
+    "127.0.0.1": {
+      "qwen4": "none low high xhigh"
+    }
+  }
+}

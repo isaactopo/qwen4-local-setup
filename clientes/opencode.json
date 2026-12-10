@@ -1,0 +1,37 @@
+{
+  "providers": {
+    "llamacpp": {
+      "name": "Qwen4 (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8091/v1",
+        "apiKey": "none"
+      },
+      "models": {
+        "qwen4": {
+          "modelID": "qwen4",
+          "name": "Qwen4 (local)",
+          "family": "qwen4",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content",
+            "maxTokensField": "max_tokens"
+          }
+        }
+      }
+    }
+  }
+}
