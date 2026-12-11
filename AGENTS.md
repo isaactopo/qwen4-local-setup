@@ -15,7 +15,8 @@ posterior y unos 45 GiB libres. Con otra memoria hay que cambiar los ajustes (ve
 - Solo cabe un servidor en memoria. Antes de arrancar, mira si hay algo en el puerto 8091 y no pares un servidor que
   esté atendiendo una petición.
 - Di lo que has comprobado y lo que no. Las cifras de `docs/medidas.md` son de un equipo concreto y de pocas pasadas.
-- Las descargas llevan su SHA-256 en `instalar.sh`. Si una huella no coincide, para: no sigas con un archivo distinto.
+- Las descargas llevan su revisión y su SHA-256 en `instalar.sh` (Splash, los pesos, los proyectores y el borrador).
+  Si una huella no coincide, para: no sigas con un archivo distinto.
 
 ## Pasos
 

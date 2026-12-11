@@ -1,0 +1,646 @@
+03:37:57 Loading · oracomputing/Qwen4-35B-A3B-Ora-GGUF:3.5bpw
+03:37:58 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+03:37:58 Weights loaded in 1.34 s.
+03:37:59 Warming up · 0 of 16 steps
+03:37:58 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+03:37:58 SSD cache: up to 32.0 GiB of persistent files in ~/models/splash/prefix-cache/e2debbde6790a533edf97dd778a0f08b (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+03:37:58 Table per_layer_token_embd.weight streams from its file: 10986 MiB stay on the SSD; row cache of 2097152 rows in 199 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+03:37:58 Routed experts stream from their files: 6919 slots for 10240 experts (67%) in 8363 MiB, a store of 8711 MiB in 8 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it gives none back, its floor, 8711 MiB, 100% of its slots, being all of it.
+03:37:58 Memory runs 3 requests at once of the 4 lanes (--max-concurrent-requests): beside one request of the 98304-token context the plan's 1127 MiB for states and KV hold 3 lanes' states of 135 MiB, and further requests wait for a lane's memory; 4 at once take --expert-memory 8657M or less (its store holds 8711 MiB), or --max-context 90097 or less.
+03:37:58 Long requests keep their KV on the SSD cache: 590897 tokens of context (bound: memory; window 1048576, resident 153585, spilled 590897, disk 1048576); hot block cache 371 MiB (floor 371 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+03:37:58 Persistent cache ~/models/splash/prefix-cache/e2debbde6790a533edf97dd778a0f08b: took back 773 restore points over 44805 KV blocks (30668 MiB); left 1 copies behind.
+03:38:01 Warming up · 1 of 16 steps
+03:38:01 Warming up · 2 of 16 steps
+03:38:01 Warming up · 3 of 16 steps
+03:38:01 Warming up · 4 of 16 steps
+03:38:01 Warming up · 5 of 16 steps
+03:38:01 Warming up · 6 of 16 steps
+03:38:01 Warming up · 7 of 16 steps
+03:38:01 Warming up · 8 of 16 steps
+03:38:01 Warming up · 9 of 16 steps
+03:38:02 Warming up · 10 of 16 steps
+03:38:02 Warming up · 11 of 16 steps
+03:38:02 Warming up · 12 of 16 steps
+03:38:02 Warming up · 13 of 16 steps
+03:38:02 Warming up · 14 of 16 steps
+03:38:03 Warming up · 15 of 16 steps
+03:38:03 Warming up · 16 of 16 steps
+03:38:03 Runtime precision on GPU family 9 with 16 cores: weights original, as their files store them (--weights), KV cache nvfp4 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+03:38:03 Thermal state: fair
+03:38:03 Memory: growth paused; waiting=0; suspended=0
+03:38:03 Ready · oracomputing/Qwen4-35B-A3B-Ora-GGUF:3.5bpw · context 96K · http://127.0.0.1:8091
+03:38:04 Memory: optional claim of request 1 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:38:04 Started · request 1 · input 43 · cached 32 · reuse ended: prompt parts from the cache at 32 · effort absent → xhigh · thinking on
+03:38:04 TTFT of request 1: 180.042 ms: own prefill 167.654, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 12.3879
+03:38:06 Done · request 1 · input 43 · cached 32 · output 167 · TTFT 0.2s · 95.0 tok/s · 4.3 tok/cycle
+03:38:06 Memory: optional claim of request 2 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:38:06 Started · request 2 · input 184 · cached 160 · reuse ended: prompt parts from the cache at 160 · effort absent → xhigh · thinking on
+03:38:06 TTFT of request 2: 112.517 ms: own prefill 103.467, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.04996
+03:38:07 Done · request 2 · input 184 · cached 160 · output 48 · tools 1·a26cd7fc · TTFT 0.1s · 132.1 tok/s · 5.2 tok/cycle
+03:38:07 Memory: in-service claim of request 3 needs 9.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+03:38:07 Memory: optional claim of request 3 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:38:07 Started · request 3 · input 113 · cached 96 · reuse ended: prompt parts from the cache at 96 · effort absent → xhigh · thinking on
+03:38:07 TTFT of request 3: 203.428 ms: own prefill 193.968, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.45946
+03:38:07 Memory: host claim needs 9.0 MiB: met, took vision_arena unit 8.8 embeddings unit 0.2 (9.0 MiB now, 0.0 later)
+03:38:07 Done · request 3 · input 113 · cached 96 · output 54 · TTFT 0.2s · 100.0 tok/s · 3.8 tok/cycle
+03:38:07 Started · request 4 · input 2,973 · cached 0 · reuse ended: nothing matched · effort absent → xhigh · thinking on
+03:38:07 Memory: in-service claim of request 4 needs 19.8 MiB, 1 state buffers: met past the host (0.0 MiB now, 0.0 later)
+03:38:11 TTFT of request 4: 3986.95 ms: own prefill 3985.8, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.14512
+03:38:11 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:38:15 Done · request 4 · input 2,973 · cached 0 · output 256 · TTFT 4.0s · 77.5 tok/s · 2.9 tok/cycle
+03:38:17 Started · request 5 · input 2,973 · cached 2,944 · reuse ended: prompt parts from the cache at 2,944 · effort absent → xhigh · thinking on
+03:38:17 TTFT of request 5: 127.016 ms: own prefill 126.853, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.163751
+03:38:17 Memory: optional claim of request 5 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:38:20 Done · request 5 · input 2,973 · cached 2,944 · deduplicated 32 · output 256 · TTFT 0.1s · 81.4 tok/s · 2.7 tok/cycle
+03:38:22 Started · request 6 · input 3,020 · cached 2,944 · reuse ended: prompt parts from the cache at 2,944 · effort absent → xhigh · thinking on
+03:38:22 TTFT of request 6: 203.479 ms: own prefill 203.306, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.173042
+03:38:22 Memory: optional claim of request 6 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:38:25 Done · request 6 · input 3,020 · cached 2,944 · output 210 · TTFT 0.2s · 91.7 tok/s · 3.1 tok/cycle
+03:38:27 Started · request 7 · input 78,523 · cached 0 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:38:46 Thermal state: fair → nominal
+03:39:00 Memory: in-service claim of request 7 needs 187.5 MiB, 68 pages: met past the host (0.0 MiB now, 0.0 later)
+03:39:47 Memory: in-service claim of request 7 needs 187.5 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+03:40:18 TTFT of request 7: 111740 ms: own prefill 111703, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 36.7977
+03:40:18 Memory: optional claim of request 7 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:22 Done · request 7 · input 78,523 · cached 0 · deduplicated 32 · output 256 · TTFT 111.7s · 79.1 tok/s · 2.9 tok/cycle
+03:40:24 Started · request 8 · input 78,523 · cached 78,496 · reuse ended: prompt parts from the cache at 78,496 · effort absent → xhigh · thinking on
+03:40:24 TTFT of request 8: 124.516 ms: own prefill 124.338, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.17725
+03:40:24 Memory: optional claim of request 8 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:27 Done · request 8 · input 78,523 · cached 78,496 · output 256 · TTFT 0.1s · 72.5 tok/s · 2.4 tok/cycle
+03:40:30 Started · request 9 · input 78,570 · cached 78,496 · reuse ended: prompt parts from the cache at 78,496 · effort absent → xhigh · thinking on
+03:40:30 TTFT of request 9: 265.147 ms: own prefill 264.547, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.6
+03:40:30 Memory: optional claim of request 9 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:36 Done · request 9 · input 78,570 · cached 78,496 · output 471 · TTFT 0.3s · 81.0 tok/s · 2.7 tok/cycle
+03:40:38 Memory: in-service claim of request 10 needs 187.5 MiB, 238 pages: met past the host (0.0 MiB now, 0.0 later)
+03:40:38 Started · request 10 · input 16,196 · cached 16,192 · reuse ended: prompt parts from the cache at 16,192 · effort absent → xhigh · thinking on
+03:40:38 TTFT of request 10: 116.242 ms: own prefill 65.0066, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 51.2353
+03:40:38 Memory: optional claim of request 10 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:38 Memory: host claim needs 375.0 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+03:40:39 Done · request 10 · input 16,196 · cached 16,192 · output 54 · tools 12·15c92971 · TTFT 0.1s · 71.5 tok/s · 3.1 tok/cycle
+03:40:39 Started · request 11 · input 16,291 · cached 16,192 · reuse ended: prompt parts from the cache at 16,192 · effort absent → xhigh · thinking on
+03:40:39 TTFT of request 11: 306.953 ms: own prefill 306.646, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.307292
+03:40:39 Memory: host claim needs 375.0 MiB: met, took cache 375.0 (375.0 MiB now, 0.0 later)
+03:40:39 Memory: optional claim of request 11 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:40 Done · request 11 · input 16,291 · cached 16,192 · output 69 · tools 12·15c92971 · TTFT 0.3s · 95.8 tok/s · 4.0 tok/cycle
+03:40:40 Started · request 12 · input 57 · cached 32 · reuse ended: prompt parts from the cache at 32 · effort absent → xhigh · thinking on
+03:40:40 TTFT of request 12: 113.04 ms: own prefill 103.814, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.22596
+03:40:40 Memory: optional claim of request 12 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:48 Done · request 12 · input 57 · cached 32 · output 700 · TTFT 0.1s · 86.7 tok/s · 2.9 tok/cycle
+03:40:48 Memory: in-service claim of request 13 needs 9.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+03:40:48 Started · request 13 · input 113 · cached 96 · reuse ended: prompt parts from the cache at 96 · effort absent → xhigh · thinking on
+03:40:48 TTFT of request 13: 209.996 ms: own prefill 202.52, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.476
+03:40:48 Memory: optional claim of request 13 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:48 Memory: host claim needs 9.0 MiB: met, took vision_arena unit 8.8 embeddings unit 0.2 (9.0 MiB now, 0.0 later)
+03:40:49 Done · request 13 · input 113 · cached 96 · output 55 · TTFT 0.2s · 91.6 tok/s · 3.6 tok/cycle
+03:40:49 Started · request 14 · input 16,236 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:40:49 TTFT of request 14: 100.4 ms: own prefill 90.8394, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.56092
+03:40:49 Memory: optional claim of request 14 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:50 Done · request 14 · input 16,236 · cached 16,224 · output 80 · tools 12·15c92971 · TTFT 0.1s · 102.4 tok/s · 4.4 tok/cycle
+03:40:50 Started · request 15 · input 16,354 · cached 16,224 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:40:50 TTFT of request 15: 379.586 ms: own prefill 379.161, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.4245
+03:40:50 Memory: optional claim of request 15 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:50 Done · request 15 · input 16,354 · cached 16,224 · deduplicated 64 · output 42 · tools 12·15c92971 · TTFT 0.4s · 93.8 tok/s · 3.6 tok/cycle
+03:40:50 Started · request 16 · input 16,539 · cached 16,320 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:40:51 TTFT of request 16: 577.902 ms: own prefill 577.462, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.439958
+03:40:51 Memory: optional claim of request 16 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:40:52 Done · request 16 · input 16,539 · cached 16,320 · deduplicated 64 · output 72 · tools 12·15c92971 · TTFT 0.6s · 104.1 tok/s · 4.7 tok/cycle
+03:40:52 Started · request 17 · input 16,881 · cached 16,512 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:40:52 TTFT of request 17: 748.23 ms: own prefill 747.908, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.321958
+03:40:52 Memory: optional claim of request 17 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:01 Done · request 17 · input 16,881 · cached 16,512 · deduplicated 96 · output 869 · tools 12·15c92971 · TTFT 0.7s · 102.4 tok/s · 3.8 tok/cycle
+03:41:01 Started · request 18 · input 18,603 · cached 16,864 · reuse ended: KV matched 864 tokens past the last state · effort absent → xhigh · thinking on
+03:41:03 TTFT of request 18: 2503.98 ms: own prefill 2503.16, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.819874
+03:41:04 Memory: optional claim of request 18 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:07 Done · request 18 · input 18,603 · cached 16,864 · deduplicated 864 · output 288 · tools 12·15c92971 · TTFT 2.5s · 90.9 tok/s · 3.6 tok/cycle
+03:41:07 Started · request 19 · input 18,905 · cached 18,592 · reuse ended: KV matched 288 tokens past the last state · effort absent → xhigh · thinking on
+03:41:07 TTFT of request 19: 597.768 ms: own prefill 597.322, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.445333
+03:41:07 Memory: optional claim of request 19 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:08 Done · request 19 · input 18,905 · cached 18,592 · deduplicated 288 · output 57 · tools 12·15c92971 · TTFT 0.6s · 92.3 tok/s · 3.7 tok/cycle
+03:41:08 Started · request 20 · input 19,075 · cached 18,880 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:41:08 TTFT of request 20: 487.012 ms: own prefill 486.655, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.356583
+03:41:08 Memory: optional claim of request 20 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:11 Done · request 20 · input 19,075 · cached 18,880 · deduplicated 64 · output 221 · tools 12·15c92971 · TTFT 0.5s · 97.0 tok/s · 3.6 tok/cycle
+03:41:11 Started · request 21 · input 16,338 · cached 16,320 · reuse ended: prompt parts from the cache at 16,320 · effort absent → xhigh · thinking on
+03:41:11 TTFT of request 21: 120.959 ms: own prefill 111.138, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.82096
+03:41:11 Memory: optional claim of request 21 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:12 Done · request 21 · input 16,338 · cached 16,320 · output 82 · tools 12·15c92971 · TTFT 0.1s · 81.1 tok/s · 3.1 tok/cycle
+03:41:12 Started · request 22 · input 16,458 · cached 16,320 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:41:12 TTFT of request 22: 388.779 ms: own prefill 388.459, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.319916
+03:41:12 Memory: optional claim of request 22 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:14 Done · request 22 · input 16,458 · cached 16,320 · deduplicated 96 · output 88 · tools 12·15c92971 · TTFT 0.4s · 57.9 tok/s · 3.6 tok/cycle
+03:41:14 Started · request 23 · input 16,608 · cached 16,448 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:41:14 TTFT of request 23: 505.781 ms: own prefill 505.493, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.288167
+03:41:14 Memory: optional claim of request 23 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:15 Done · request 23 · input 16,608 · cached 16,448 · deduplicated 96 · output 44 · tools 12·15c92971 · TTFT 0.5s · 123.0 tok/s · 4.7 tok/cycle
+03:41:15 Started · request 24 · input 16,826 · cached 16,576 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:41:15 TTFT of request 24: 632.865 ms: own prefill 632.387, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.477584
+03:41:15 Memory: optional claim of request 24 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:16 Done · request 24 · input 16,826 · cached 16,576 · deduplicated 64 · output 110 · tools 12·15c92971 · TTFT 0.6s · 93.6 tok/s · 4.0 tok/cycle
+03:41:16 Started · request 25 · input 17,558 · cached 16,800 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:41:18 TTFT of request 25: 1233.91 ms: own prefill 1233.3, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.610834
+03:41:18 Memory: optional claim of request 25 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:23 Done · request 25 · input 17,558 · cached 16,800 · deduplicated 128 · output 531 · tools 12·15c92971 · TTFT 1.2s · 105.3 tok/s · 4.2 tok/cycle
+03:41:23 Started · request 26 · input 18,339 · cached 17,536 · reuse ended: KV matched 544 tokens past the last state · effort absent → xhigh · thinking on
+03:41:24 TTFT of request 26: 1278.14 ms: own prefill 1277.66, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.474833
+03:41:24 Memory: optional claim of request 26 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:40 Done · request 26 · input 18,339 · cached 17,536 · deduplicated 544 · output 1,761 · tools 12·15c92971 · TTFT 1.3s · 107.0 tok/s · 4.0 tok/cycle
+03:41:40 Started · request 27 · input 20,920 · cached 18,304 · reuse ended: KV matched 1,792 tokens past the last state · effort absent → xhigh · thinking on
+03:41:44 TTFT of request 27: 3748.46 ms: own prefill 3747.37, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.08929
+03:41:44 Memory: optional claim of request 27 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:47 Done · request 27 · input 20,920 · cached 18,304 · deduplicated 1,792 · output 234 · tools 12·15c92971 · TTFT 3.7s · 90.5 tok/s · 3.7 tok/cycle
+03:41:47 Started · request 28 · input 21,169 · cached 20,896 · reuse ended: KV matched 256 tokens past the last state · effort absent → xhigh · thinking on
+03:41:47 TTFT of request 28: 552.809 ms: own prefill 552.451, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.358125
+03:41:47 Memory: optional claim of request 28 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:49 Done · request 28 · input 21,169 · cached 20,896 · deduplicated 256 · output 161 · tools 12·15c92971 · TTFT 0.6s · 102.8 tok/s · 4.3 tok/cycle
+03:41:49 Started · request 29 · input 21,344 · cached 21,152 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:41:49 TTFT of request 29: 442.29 ms: own prefill 441.862, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.428709
+03:41:49 Memory: optional claim of request 29 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:52 Done · request 29 · input 21,344 · cached 21,152 · deduplicated 160 · output 322 · tools 12·15c92971 · TTFT 0.4s · 121.5 tok/s · 5.5 tok/cycle
+03:41:52 Started · request 30 · input 21,680 · cached 21,312 · reuse ended: KV matched 352 tokens past the last state · effort absent → xhigh · thinking on
+03:41:53 TTFT of request 30: 679.922 ms: own prefill 679.471, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.450583
+03:41:53 Memory: optional claim of request 30 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:53 Done · request 30 · input 21,680 · cached 21,312 · deduplicated 352 · output 56 · tools 12·15c92971 · TTFT 0.7s · 104.6 tok/s · 4.9 tok/cycle
+03:41:53 Started · request 31 · input 21,774 · cached 21,664 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:41:54 TTFT of request 31: 305.975 ms: own prefill 305.593, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.381625
+03:41:54 Memory: optional claim of request 31 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:58 Done · request 31 · input 21,774 · cached 21,664 · deduplicated 64 · output 402 · tools 12·15c92971 · TTFT 0.3s · 88.1 tok/s · 3.3 tok/cycle
+03:41:58 Started · request 32 · input 16,324 · cached 16,320 · reuse ended: prompt parts from the cache at 16,320 · effort absent → xhigh · thinking on
+03:41:58 TTFT of request 32: 80.6867 ms: own prefill 70.8722, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.8145
+03:41:58 Memory: optional claim of request 32 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:41:59 Done · request 32 · input 16,324 · cached 16,320 · output 59 · tools 12·15c92971 · TTFT 0.1s · 84.5 tok/s · 3.4 tok/cycle
+03:41:59 Started · request 33 · input 16,421 · cached 16,320 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:41:59 TTFT of request 33: 285.907 ms: own prefill 285.607, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.300333
+03:41:59 Memory: optional claim of request 33 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:42:00 Done · request 33 · input 16,421 · cached 16,320 · deduplicated 32 · output 89 · tools 12·15c92971 · TTFT 0.3s · 100.1 tok/s · 3.7 tok/cycle
+03:42:00 Started · request 34 · input 16,655 · cached 16,416 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:42:01 TTFT of request 34: 564.37 ms: own prefill 563.936, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.434458
+03:42:01 Memory: optional claim of request 34 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:42:01 Done · request 34 · input 16,655 · cached 16,416 · deduplicated 64 · output 68 · tools 12·15c92971 · TTFT 0.6s · 120.2 tok/s · 5.2 tok/cycle
+03:42:01 Started · request 35 · input 17,355 · cached 16,640 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:42:02 TTFT of request 35: 1197.62 ms: own prefill 1197.11, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.510793
+03:42:02 Memory: optional claim of request 35 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:42:44 Thermal state: nominal → fair
+03:42:44 Done · request 35 · input 17,355 · cached 16,640 · deduplicated 64 · output 4,096 · tools 12·15c92971 · TTFT 1.2s · 99.2 tok/s · 3.6 tok/cycle
+03:42:44 Started · request 36 · input 16,236 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:42:44 TTFT of request 36: 98.5195 ms: own prefill 91.2525, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.26708
+03:42:44 Memory: optional claim of request 36 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:42:45 Done · request 36 · input 16,236 · cached 16,224 · output 89 · tools 12·15c92971 · TTFT 0.1s · 116.3 tok/s · 4.8 tok/cycle
+03:42:45 Started · request 37 · input 16,363 · cached 16,224 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:42:45 TTFT of request 37: 392.766 ms: own prefill 392.274, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.491875
+03:42:45 Memory: optional claim of request 37 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:42:46 Done · request 37 · input 16,363 · cached 16,224 · deduplicated 96 · output 68 · tools 12·15c92971 · TTFT 0.4s · 70.5 tok/s · 2.5 tok/cycle
+03:42:46 Started · request 38 · input 16,448 · cached 16,352 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:42:46 TTFT of request 38: 230.036 ms: own prefill 229.764, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.272376
+03:42:46 Memory: optional claim of request 38 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:42:47 Done · request 38 · input 16,448 · cached 16,352 · deduplicated 64 · output 51 · tools 12·15c92971 · TTFT 0.2s · 103.6 tok/s · 4.5 tok/cycle
+03:42:47 Started · request 39 · input 16,769 · cached 16,416 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:42:47 TTFT of request 39: 703.272 ms: own prefill 702.942, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.330584
+03:42:48 Memory: optional claim of request 39 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:42:59 Done · request 39 · input 16,769 · cached 16,416 · deduplicated 64 · output 1,174 · tools 12·15c92971 · TTFT 0.7s · 104.6 tok/s · 3.8 tok/cycle
+03:42:59 Started · request 40 · input 18,723 · cached 16,736 · reuse ended: KV matched 1,184 tokens past the last state · effort absent → xhigh · thinking on
+03:43:01 TTFT of request 40: 2778.58 ms: own prefill 2777.76, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.821124
+03:43:02 Memory: optional claim of request 40 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:43:04 Done · request 40 · input 18,723 · cached 16,736 · deduplicated 1,184 · output 240 · tools 12·15c92971 · TTFT 2.8s · 102.5 tok/s · 4.1 tok/cycle
+03:43:04 Started · request 41 · input 18,977 · cached 18,688 · reuse ended: KV matched 256 tokens past the last state · effort absent → xhigh · thinking on
+03:43:04 TTFT of request 41: 581.56 ms: own prefill 581.212, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.347875
+03:43:05 Memory: optional claim of request 41 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:43:05 Done · request 41 · input 18,977 · cached 18,688 · deduplicated 256 · output 58 · tools 12·15c92971 · TTFT 0.6s · 102.8 tok/s · 4.7 tok/cycle
+03:43:05 Started · request 42 · input 19,073 · cached 18,944 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:43:05 TTFT of request 42: 407.438 ms: own prefill 407.089, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.348292
+03:43:05 Memory: optional claim of request 42 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:43:09 Done · request 42 · input 19,073 · cached 18,944 · deduplicated 64 · output 275 · tools 12·15c92971 · TTFT 0.4s · 82.7 tok/s · 2.9 tok/cycle
+03:43:09 Started · request 43 · input 16,338 · cached 16,320 · reuse ended: prompt parts from the cache at 16,320 · effort absent → xhigh · thinking on
+03:43:09 TTFT of request 43: 118.114 ms: own prefill 110.599, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.51467
+03:43:09 Memory: optional claim of request 43 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:43:10 Done · request 43 · input 16,338 · cached 16,320 · output 102 · tools 12·15c92971 · TTFT 0.1s · 86.3 tok/s · 3.4 tok/cycle
+03:43:10 Started · request 44 · input 16,478 · cached 16,320 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:43:10 TTFT of request 44: 410.611 ms: own prefill 410.191, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.420501
+03:43:10 Memory: optional claim of request 44 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:43:11 Done · request 44 · input 16,478 · cached 16,320 · deduplicated 96 · output 115 · tools 12·15c92971 · TTFT 0.4s · 104.7 tok/s · 3.9 tok/cycle
+03:43:11 Started · request 45 · input 16,767 · cached 16,448 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:43:12 TTFT of request 45: 676.213 ms: own prefill 675.747, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.465583
+03:43:12 Memory: optional claim of request 45 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:43:13 Done · request 45 · input 16,767 · cached 16,448 · deduplicated 128 · output 104 · tools 12·15c92971 · TTFT 0.7s · 92.8 tok/s · 4.1 tok/cycle
+03:43:13 Started · request 46 · input 17,493 · cached 16,736 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:43:15 TTFT of request 46: 1217.24 ms: own prefill 1216.75, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.4905
+03:43:15 Memory: optional claim of request 46 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:43:21 Done · request 46 · input 17,493 · cached 16,736 · deduplicated 128 · output 525 · tools 12·15c92971 · TTFT 1.2s · 86.6 tok/s · 4.9 tok/cycle
+03:43:21 Started · request 47 · input 18,268 · cached 17,472 · reuse ended: KV matched 544 tokens past the last state · effort absent → xhigh · thinking on
+03:43:22 TTFT of request 47: 1241.63 ms: own prefill 1241.05, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.579876
+03:43:22 Memory: optional claim of request 47 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:44:00 Done · request 47 · input 18,268 · cached 17,472 · deduplicated 544 · output 4,096 · tools 12·15c92971 · TTFT 1.2s · 108.6 tok/s · 4.2 tok/cycle
+03:44:00 Started · request 48 · input 16,324 · cached 16,320 · reuse ended: prompt parts from the cache at 16,320 · effort absent → xhigh · thinking on
+03:44:00 TTFT of request 48: 98.546 ms: own prefill 90.7883, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.75771
+03:44:00 Memory: optional claim of request 48 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:44:00 Done · request 48 · input 16,324 · cached 16,320 · output 71 · tools 12·15c92971 · TTFT 0.1s · 87.1 tok/s · 3.7 tok/cycle
+03:44:00 Started · request 49 · input 16,433 · cached 16,320 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:44:01 TTFT of request 49: 307.618 ms: own prefill 307.3, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.318542
+03:44:01 Memory: optional claim of request 49 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:44:03 Done · request 49 · input 16,433 · cached 16,320 · deduplicated 64 · output 171 · tools 12·15c92971 · TTFT 0.3s · 79.1 tok/s · 2.8 tok/cycle
+03:44:03 Started · request 50 · input 16,622 · cached 16,416 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:44:03 TTFT of request 50: 457.196 ms: own prefill 456.757, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.438875
+03:44:03 Memory: optional claim of request 50 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:44:04 Done · request 50 · input 16,622 · cached 16,416 · deduplicated 160 · output 70 · tools 12·15c92971 · TTFT 0.5s · 94.1 tok/s · 3.8 tok/cycle
+03:44:04 Started · request 51 · input 17,324 · cached 16,608 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:44:05 TTFT of request 51: 1173.71 ms: own prefill 1173.06, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.650457
+03:44:05 Memory: optional claim of request 51 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:44:43 Done · request 51 · input 17,324 · cached 16,608 · deduplicated 64 · output 4,096 · tools 12·15c92971 · TTFT 1.2s · 107.8 tok/s · 4.0 tok/cycle
+03:44:44 Started · request 52 · input 16,183 · cached 16,160 · reuse ended: prompt parts from the cache at 16,160 · effort absent → xhigh · thinking on
+03:44:44 TTFT of request 52: 186.5 ms: own prefill 176.802, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.69746
+03:44:44 Memory: optional claim of request 52 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:44:44 Done · request 52 · input 16,183 · cached 16,160 · output 47 · tools 12·15c92971 · TTFT 0.2s · 98.5 tok/s · 3.8 tok/cycle
+03:44:44 Started · request 53 · input 16,239 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:44:44 TTFT of request 53: 89.7163 ms: own prefill 79.9486, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.76771
+03:44:44 Memory: optional claim of request 53 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:44:45 Done · request 53 · input 16,239 · cached 16,224 · output 74 · tools 12·15c92971 · TTFT 0.1s · 85.8 tok/s · 3.8 tok/cycle
+03:44:45 Started · request 54 · input 17,206 · cached 16,224 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:44:47 TTFT of request 54: 1514.84 ms: own prefill 1514.19, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.653208
+03:44:47 Memory: optional claim of request 54 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:45:29 Done · request 54 · input 17,206 · cached 16,224 · deduplicated 64 · output 4,096 · tools 12·15c92971 · TTFT 1.5s · 96.8 tok/s · 3.3 tok/cycle
+03:45:29 Started · request 55 · input 16,241 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:45:29 TTFT of request 55: 142.603 ms: own prefill 132.675, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.92792
+03:45:29 Memory: optional claim of request 55 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:45:30 Done · request 55 · input 16,241 · cached 16,224 · output 114 · tools 12·15c92971 · TTFT 0.1s · 88.5 tok/s · 3.4 tok/cycle
+03:45:30 Started · request 56 · input 16,393 · cached 16,224 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:45:31 TTFT of request 56: 413.518 ms: own prefill 413.188, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.330043
+03:45:31 Memory: optional claim of request 56 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:45:31 Done · request 56 · input 16,393 · cached 16,224 · deduplicated 128 · output 51 · tools 12·15c92971 · TTFT 0.4s · 94.4 tok/s · 3.3 tok/cycle
+03:45:31 Started · request 57 · input 16,587 · cached 16,384 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:45:32 TTFT of request 57: 525.989 ms: own prefill 525.688, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.301042
+03:45:32 Memory: optional claim of request 57 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:45:33 Done · request 57 · input 16,587 · cached 16,384 · deduplicated 32 · output 73 · tools 12·15c92971 · TTFT 0.5s · 112.6 tok/s · 4.7 tok/cycle
+03:45:33 Started · request 58 · input 17,759 · cached 16,576 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:45:34 TTFT of request 58: 1818.6 ms: own prefill 1817.8, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.805417
+03:45:34 Memory: optional claim of request 58 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:45:36 Done · request 58 · input 17,759 · cached 16,576 · deduplicated 64 · output 129 · tools 12·15c92971 · TTFT 1.8s · 106.3 tok/s · 4.3 tok/cycle
+03:45:36 Started · request 59 · input 18,436 · cached 17,728 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:45:37 TTFT of request 59: 1199.43 ms: own prefill 1198.74, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.68825
+03:45:37 Memory: optional claim of request 59 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:45:57 Done · request 59 · input 18,436 · cached 17,728 · deduplicated 128 · output 2,122 · tools 12·15c92971 · TTFT 1.2s · 105.2 tok/s · 3.8 tok/cycle
+03:45:57 Started · request 60 · input 21,951 · cached 18,432 · reuse ended: KV matched 2,112 tokens past the last state · effort absent → xhigh · thinking on
+03:46:02 TTFT of request 60: 4902.2 ms: own prefill 4900.82, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.37312
+03:46:02 Memory: optional claim of request 60 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:06 Done · request 60 · input 21,951 · cached 18,432 · deduplicated 2,112 · output 420 · tools 12·15c92971 · TTFT 4.9s · 93.6 tok/s · 3.8 tok/cycle
+03:46:06 Started · request 61 · input 22,386 · cached 21,920 · reuse ended: KV matched 448 tokens past the last state · effort absent → xhigh · thinking on
+03:46:07 TTFT of request 61: 825.908 ms: own prefill 825.386, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.522457
+03:46:07 Memory: optional claim of request 61 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:09 Done · request 61 · input 22,386 · cached 21,920 · deduplicated 448 · output 168 · tools 12·15c92971 · TTFT 0.8s · 106.1 tok/s · 4.5 tok/cycle
+03:46:09 Started · request 62 · input 22,569 · cached 22,368 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:46:09 TTFT of request 62: 460.73 ms: own prefill 460.381, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.348209
+03:46:09 Memory: optional claim of request 62 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:12 Done · request 62 · input 22,569 · cached 22,368 · deduplicated 160 · output 227 · tools 12·15c92971 · TTFT 0.5s · 94.1 tok/s · 3.9 tok/cycle
+03:46:12 Started · request 63 · input 22,811 · cached 22,560 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:46:12 TTFT of request 63: 518.161 ms: own prefill 517.809, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.351168
+03:46:12 Memory: optional claim of request 63 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:14 Done · request 63 · input 22,811 · cached 22,560 · deduplicated 224 · output 150 · tools 12·15c92971 · TTFT 0.5s · 85.5 tok/s · 3.6 tok/cycle
+03:46:14 Started · request 64 · input 22,976 · cached 22,784 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:46:14 TTFT of request 64: 444.521 ms: own prefill 444.061, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.459833
+03:46:15 Memory: optional claim of request 64 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:16 Done · request 64 · input 22,976 · cached 22,784 · deduplicated 160 · output 199 · tools 12·15c92971 · TTFT 0.4s · 93.9 tok/s · 4.0 tok/cycle
+03:46:16 Started · request 65 · input 23,190 · cached 22,944 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:46:17 TTFT of request 65: 514.746 ms: own prefill 514.243, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.503041
+03:46:17 Memory: optional claim of request 65 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:19 Done · request 65 · input 23,190 · cached 22,944 · deduplicated 224 · output 177 · tools 12·15c92971 · TTFT 0.5s · 90.9 tok/s · 3.8 tok/cycle
+03:46:19 Started · request 66 · input 23,591 · cached 23,168 · reuse ended: KV matched 192 tokens past the last state · effort absent → xhigh · thinking on
+03:46:20 TTFT of request 66: 801.367 ms: own prefill 800.852, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.514584
+03:46:20 Memory: optional claim of request 66 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:29 Done · request 66 · input 23,591 · cached 23,168 · deduplicated 192 · output 598 · tools 12·15c92971 · TTFT 0.8s · 65.5 tok/s · 3.5 tok/cycle
+03:46:29 Started · request 67 · input 16,241 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:46:29 TTFT of request 67: 126.754 ms: own prefill 116.731, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 10.0228
+03:46:29 Memory: optional claim of request 67 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:30 Done · request 67 · input 16,241 · cached 16,224 · output 76 · tools 12·15c92971 · TTFT 0.1s · 92.6 tok/s · 4.1 tok/cycle
+03:46:30 Started · request 68 · input 17,001 · cached 16,224 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:46:31 TTFT of request 68: 1275.95 ms: own prefill 1275.29, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.660082
+03:46:31 Memory: optional claim of request 68 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:32 Done · request 68 · input 17,001 · cached 16,224 · deduplicated 64 · output 53 · tools 12·15c92971 · TTFT 1.3s · 87.8 tok/s · 3.4 tok/cycle
+03:46:32 Started · request 69 · input 17,084 · cached 16,992 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:46:32 TTFT of request 69: 244.181 ms: own prefill 243.865, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.315458
+03:46:32 Memory: optional claim of request 69 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:46:33 Done · request 69 · input 17,084 · cached 16,992 · deduplicated 32 · output 91 · tools 12·15c92971 · TTFT 0.2s · 114.0 tok/s · 4.7 tok/cycle
+03:46:33 Started · request 70 · input 17,485 · cached 17,056 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:46:34 TTFT of request 70: 777.352 ms: own prefill 776.848, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.503917
+03:46:34 Memory: optional claim of request 70 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:12 Done · request 70 · input 17,485 · cached 17,056 · deduplicated 96 · output 4,071 · tools 12·15c92971 · TTFT 0.8s · 104.7 tok/s · 3.8 tok/cycle
+03:47:12 Started · request 71 · input 21,594 · cached 17,472 · reuse ended: KV matched 1,216 tokens past the last state · effort absent → xhigh · thinking on
+03:47:18 TTFT of request 71: 5618.76 ms: own prefill 5617.1, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.66271
+03:47:18 Memory: optional claim of request 71 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:19 Done · request 71 · input 21,594 · cached 17,472 · deduplicated 1,216 · output 61 · tools 12·15c92971 · TTFT 5.6s · 74.5 tok/s · 3.0 tok/cycle
+03:47:19 Started · request 72 · input 21,692 · cached 21,568 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:47:19 TTFT of request 72: 297.907 ms: own prefill 297.5, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.406874
+03:47:19 Memory: optional claim of request 72 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:35 Done · request 72 · input 21,692 · cached 21,568 · deduplicated 64 · output 1,999 · tools 12·15c92971 · TTFT 0.3s · 123.9 tok/s · 4.9 tok/cycle
+03:47:35 Started · request 73 · input 23,705 · cached 21,664 · reuse ended: KV matched 2,016 tokens past the last state · effort absent → xhigh · thinking on
+03:47:38 TTFT of request 73: 2834.74 ms: own prefill 2833.69, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.05579
+03:47:38 Memory: optional claim of request 73 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:39 Done · request 73 · input 23,705 · cached 21,664 · output 52 · tools 12·15c92971 · TTFT 2.8s · 91.3 tok/s · 4.2 tok/cycle
+03:47:39 Started · request 74 · input 23,828 · cached 23,680 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:47:39 TTFT of request 74: 445.899 ms: own prefill 445.487, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.412042
+03:47:39 Memory: optional claim of request 74 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:45 Done · request 74 · input 23,828 · cached 23,680 · output 468 · tools 12·15c92971 · TTFT 0.4s · 88.2 tok/s · 3.1 tok/cycle
+03:47:45 Started · request 75 · input 16,239 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:47:45 TTFT of request 75: 104.796 ms: own prefill 97.3948, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.40079
+03:47:45 Memory: optional claim of request 75 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:45 Done · request 75 · input 16,239 · cached 16,224 · output 48 · tools 12·15c92971 · TTFT 0.1s · 87.4 tok/s · 3.6 tok/cycle
+03:47:45 Started · request 76 · input 16,325 · cached 16,224 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:47:46 TTFT of request 76: 260.699 ms: own prefill 260.329, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.370542
+03:47:46 Memory: optional claim of request 76 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:46 Done · request 76 · input 16,325 · cached 16,224 · deduplicated 32 · output 44 · tools 12·15c92971 · TTFT 0.3s · 103.1 tok/s · 4.2 tok/cycle
+03:47:46 Started · request 77 · input 16,515 · cached 16,320 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:47:46 TTFT of request 77: 540.748 ms: own prefill 540.192, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.555957
+03:47:47 Memory: optional claim of request 77 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:47:47 Done · request 77 · input 16,515 · cached 16,320 · deduplicated 32 · output 70 · tools 12·15c92971 · TTFT 0.5s · 122.8 tok/s · 5.3 tok/cycle
+03:47:47 Started · request 78 · input 17,478 · cached 16,480 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:47:49 TTFT of request 78: 1501.74 ms: own prefill 1500.98, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.759916
+03:47:49 Memory: optional claim of request 78 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:48:30 Done · request 78 · input 17,478 · cached 16,480 · output 4,096 · tools 12·15c92971 · TTFT 1.5s · 98.9 tok/s · 3.4 tok/cycle
+03:48:30 Started · request 79 · input 16,241 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:48:30 TTFT of request 79: 158.572 ms: own prefill 150.56, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 8.01237
+03:48:30 Memory: optional claim of request 79 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:48:31 Done · request 79 · input 16,241 · cached 16,224 · output 111 · tools 12·15c92971 · TTFT 0.2s · 103.2 tok/s · 4.4 tok/cycle
+03:48:31 Started · request 80 · input 16,390 · cached 16,224 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:48:32 TTFT of request 80: 405.425 ms: own prefill 405.061, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.3645
+03:48:32 Memory: optional claim of request 80 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:48:32 Done · request 80 · input 16,390 · cached 16,224 · deduplicated 96 · output 41 · tools 12·15c92971 · TTFT 0.4s · 103.6 tok/s · 4.0 tok/cycle
+03:48:32 Started · request 81 · input 16,574 · cached 16,384 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:48:33 TTFT of request 81: 545.329 ms: own prefill 544.927, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.402209
+03:48:33 Memory: optional claim of request 81 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:48:33 Done · request 81 · input 16,574 · cached 16,384 · deduplicated 32 · output 74 · tools 12·15c92971 · TTFT 0.5s · 102.1 tok/s · 4.3 tok/cycle
+03:48:33 Started · request 82 · input 17,747 · cached 16,544 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:48:35 TTFT of request 82: 1804.69 ms: own prefill 1803.74, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.947292
+03:48:35 Memory: optional claim of request 82 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:48:36 Done · request 82 · input 17,747 · cached 16,544 · deduplicated 96 · output 124 · tools 12·15c92971 · TTFT 1.8s · 114.4 tok/s · 5.1 tok/cycle
+03:48:36 Started · request 83 · input 18,419 · cached 17,728 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:48:38 TTFT of request 83: 1435.24 ms: own prefill 1434.61, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.629041
+03:48:38 Memory: optional claim of request 83 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:48:56 Done · request 83 · input 18,419 · cached 17,728 · deduplicated 128 · output 1,588 · tools 12·15c92971 · TTFT 1.4s · 87.2 tok/s · 3.7 tok/cycle
+03:48:56 Started · request 84 · input 21,406 · cached 18,400 · reuse ended: KV matched 1,600 tokens past the last state · effort absent → xhigh · thinking on
+03:49:00 TTFT of request 84: 4253.07 ms: own prefill 4251.39, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.67271
+03:49:00 Memory: optional claim of request 84 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:49:12 Done · request 84 · input 21,406 · cached 18,400 · output 1,156 · tools 12·15c92971 · TTFT 4.3s · 97.8 tok/s · 3.9 tok/cycle
+03:49:12 Started · request 85 · input 22,607 · cached 21,376 · reuse ended: KV matched 1,184 tokens past the last state · effort absent → xhigh · thinking on
+03:49:14 TTFT of request 85: 1823.06 ms: own prefill 1822.23, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.830125
+03:49:14 Memory: optional claim of request 85 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:49:15 Done · request 85 · input 22,607 · cached 21,376 · output 60 · tools 12·15c92971 · TTFT 1.8s · 84.0 tok/s · 3.9 tok/cycle
+03:49:15 Started · request 86 · input 22,891 · cached 22,592 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:49:15 TTFT of request 86: 682.363 ms: own prefill 681.724, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.638833
+03:49:15 Memory: optional claim of request 86 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:49:19 Done · request 86 · input 22,891 · cached 22,592 · output 363 · tools 12·15c92971 · TTFT 0.7s · 85.9 tok/s · 3.2 tok/cycle
+03:49:20 Started · request 87 · input 16,241 · cached 16,224 · reuse ended: prompt parts from the cache at 16,224 · effort absent → xhigh · thinking on
+03:49:20 TTFT of request 87: 120.776 ms: own prefill 113.181, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.59471
+03:49:20 Memory: optional claim of request 87 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:49:21 Done · request 87 · input 16,241 · cached 16,224 · output 93 · tools 12·15c92971 · TTFT 0.1s · 102.2 tok/s · 4.6 tok/cycle
+03:49:21 Started · request 88 · input 17,018 · cached 16,224 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:49:22 TTFT of request 88: 1278.04 ms: own prefill 1277.36, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.67975
+03:49:22 Memory: optional claim of request 88 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:49:23 Done · request 88 · input 17,018 · cached 16,224 · deduplicated 32 · output 86 · tools 12·15c92971 · TTFT 1.3s · 91.3 tok/s · 3.5 tok/cycle
+03:49:23 Started · request 89 · input 17,142 · cached 16,992 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:49:23 TTFT of request 89: 416.284 ms: own prefill 415.804, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.480042
+03:49:23 Memory: optional claim of request 89 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:49:24 Done · request 89 · input 17,142 · cached 16,992 · output 75 · tools 12·15c92971 · TTFT 0.4s · 82.3 tok/s · 3.1 tok/cycle
+03:49:24 Started · request 90 · input 17,247 · cached 17,120 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:49:24 TTFT of request 90: 317.791 ms: own prefill 317.407, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.384166
+03:49:24 Memory: optional claim of request 90 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:49:26 Done · request 90 · input 17,247 · cached 17,120 · output 98 · tools 12·15c92971 · TTFT 0.3s · 70.5 tok/s · 4.6 tok/cycle
+03:49:26 Started · request 91 · input 17,655 · cached 17,216 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:49:27 TTFT of request 91: 1065.61 ms: own prefill 1065.1, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.508417
+03:49:27 Memory: optional claim of request 91 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:06 Done · request 91 · input 17,655 · cached 17,216 · output 4,096 · tools 12·15c92971 · TTFT 1.1s · 105.7 tok/s · 3.9 tok/cycle
+03:50:06 Started · request 92 · input 14,657 · cached 14,560 · reuse ended: prompt parts from the cache at 14,560 · effort absent → xhigh · thinking on
+03:50:06 Memory: in-service claim of request 92 needs 19.8 MiB, 1 state buffers: met past the host (0.0 MiB now, 0.0 later)
+03:50:06 TTFT of request 92: 510.938 ms: own prefill 500.983, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.95438
+03:50:07 Memory: optional claim of request 92 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:08 Done · request 92 · input 14,657 · cached 14,560 · output 114 · tools 12·15c92971 · TTFT 0.5s · 79.2 tok/s · 3.2 tok/cycle
+03:50:08 Started · request 93 · input 15,418 · cached 14,624 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:50:09 TTFT of request 93: 1276.32 ms: own prefill 1275.58, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.737167
+03:50:09 Memory: optional claim of request 93 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:10 Done · request 93 · input 15,418 · cached 14,624 · deduplicated 128 · output 84 · tools 12·15c92971 · TTFT 1.3s · 87.5 tok/s · 3.4 tok/cycle
+03:50:10 Started · request 94 · input 15,547 · cached 15,392 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:50:10 TTFT of request 94: 433.726 ms: own prefill 433.177, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.548333
+03:50:10 Memory: optional claim of request 94 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:11 Done · request 94 · input 15,547 · cached 15,392 · deduplicated 96 · output 66 · tools 12·15c92971 · TTFT 0.4s · 95.5 tok/s · 4.1 tok/cycle
+03:50:11 Started · request 95 · input 16,165 · cached 15,520 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:50:12 TTFT of request 95: 1108.23 ms: own prefill 1107.56, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.668916
+03:50:12 Memory: optional claim of request 95 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:14 Done · request 95 · input 16,165 · cached 15,520 · deduplicated 64 · output 156 · tools 12·15c92971 · TTFT 1.1s · 72.6 tok/s · 2.6 tok/cycle
+03:50:14 Started · request 96 · input 16,873 · cached 16,160 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:50:16 TTFT of request 96: 1173.88 ms: own prefill 1173.21, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.672
+03:50:16 Memory: optional claim of request 96 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:17 Done · request 96 · input 16,873 · cached 16,160 · deduplicated 160 · output 152 · tools 12·15c92971 · TTFT 1.2s · 85.2 tok/s · 3.0 tok/cycle
+03:50:17 Started · request 97 · input 17,615 · cached 16,864 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:50:19 TTFT of request 97: 1204.52 ms: own prefill 1203.89, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.628084
+03:50:19 Memory: optional claim of request 97 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:19 Done · request 97 · input 17,615 · cached 16,864 · deduplicated 160 · output 66 · tools 12·15c92971 · TTFT 1.2s · 85.3 tok/s · 3.4 tok/cycle
+03:50:19 Started · request 98 · input 18,386 · cached 17,600 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:50:21 TTFT of request 98: 1253.35 ms: own prefill 1252.75, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.599498
+03:50:21 Memory: optional claim of request 98 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:23 Done · request 98 · input 18,386 · cached 17,600 · deduplicated 64 · output 186 · tools 12·15c92971 · TTFT 1.3s · 71.2 tok/s · 2.4 tok/cycle
+03:50:23 Started · request 99 · input 18,611 · cached 18,368 · reuse ended: KV matched 192 tokens past the last state · effort absent → xhigh · thinking on
+03:50:24 TTFT of request 99: 506.781 ms: own prefill 506.291, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.48975
+03:50:24 Memory: optional claim of request 99 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:24 Done · request 99 · input 18,611 · cached 18,368 · deduplicated 64 · output 39 · tools 12·15c92971 · TTFT 0.5s · 98.8 tok/s · 4.2 tok/cycle
+03:50:24 Started · request 100 · input 19,339 · cached 18,592 · reuse ended: KV matched 32 tokens past the last state · effort absent → xhigh · thinking on
+03:50:24 Memory: in-service claim of request 100 needs 187.5 MiB, 21 pages: met past the host (0.0 MiB now, 0.0 later)
+03:50:24 Memory: host claim needs 187.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+03:50:25 TTFT of request 100: 1265.92 ms: own prefill 1257.4, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 8.51442
+03:50:25 Memory: optional claim of request 100 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:26 Memory: host claim needs 187.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+03:50:27 Memory: host claim needs 187.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+03:50:28 Done · request 100 · input 19,339 · cached 18,592 · output 175 · tools 12·15c92971 · TTFT 1.3s · 75.9 tok/s · 2.6 tok/cycle
+03:50:28 Started · request 101 · input 19,554 · cached 19,328 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:50:28 Memory: host claim needs 187.5 MiB: pending, took cache 0.0 (0.0 MiB now, 0.0 later)
+03:50:28 TTFT of request 101: 490.857 ms: own prefill 488.558, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 2.29917
+03:50:28 Memory: optional claim of request 101 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:29 Done · request 101 · input 19,554 · cached 19,328 · output 56 · tools 12·15c92971 · TTFT 0.5s · 84.2 tok/s · 3.7 tok/cycle
+03:50:29 Started · request 102 · input 20,195 · cached 19,520 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:50:29 Memory: host claim needs 187.5 MiB: met, took cache 187.5 (187.5 MiB now, 0.0 later)
+03:50:30 TTFT of request 102: 1144.18 ms: own prefill 1141.64, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 2.54471
+03:50:30 Memory: optional claim of request 102 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:31 Done · request 102 · input 20,195 · cached 19,520 · output 88 · tools 12·15c92971 · TTFT 1.1s · 93.3 tok/s · 3.3 tok/cycle
+03:50:31 Started · request 103 · input 20,325 · cached 20,160 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:50:31 TTFT of request 103: 443.023 ms: own prefill 442.613, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.409127
+03:50:31 Memory: optional claim of request 103 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:32 Done · request 103 · input 20,325 · cached 20,160 · deduplicated 96 · output 89 · tools 12·15c92971 · TTFT 0.4s · 102.7 tok/s · 3.9 tok/cycle
+03:50:32 Started · request 104 · input 21,068 · cached 20,320 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:50:33 TTFT of request 104: 1208.75 ms: own prefill 1208.13, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.620999
+03:50:33 Memory: optional claim of request 104 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:36 Done · request 104 · input 21,068 · cached 20,320 · deduplicated 64 · output 213 · tools 12·15c92971 · TTFT 1.2s · 82.0 tok/s · 3.0 tok/cycle
+03:50:36 Started · request 105 · input 21,935 · cached 21,056 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:50:37 TTFT of request 105: 1368.79 ms: own prefill 1368.06, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.733665
+03:50:37 Memory: optional claim of request 105 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:39 Done · request 105 · input 21,935 · cached 21,056 · deduplicated 224 · output 139 · tools 12·15c92971 · TTFT 1.4s · 82.8 tok/s · 2.9 tok/cycle
+03:50:39 Started · request 106 · input 37 · cached 0 · reuse ended: nothing matched · effort absent → xhigh · thinking on
+03:50:39 TTFT of request 106: 228.997 ms: own prefill 228.864, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.132541
+03:50:39 Memory: optional claim of request 106 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:40 Done · request 106 · input 37 · cached 0 · output 40 · TTFT 0.2s · 93.2 tok/s · 3.4 tok/cycle
+03:50:40 Started · request 107 · input 22,765 · cached 21,920 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:50:41 TTFT of request 107: 1349.69 ms: own prefill 1342.06, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.62404
+03:50:41 Memory: optional claim of request 107 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:43 Done · request 107 · input 22,765 · cached 21,920 · deduplicated 128 · output 129 · tools 12·15c92971 · TTFT 1.3s · 79.6 tok/s · 2.8 tok/cycle
+03:50:43 Started · request 108 · input 23,541 · cached 22,752 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:50:44 TTFT of request 108: 1287.42 ms: own prefill 1286.71, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.714125
+03:50:44 Memory: optional claim of request 108 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:45 Done · request 108 · input 23,541 · cached 22,752 · deduplicated 128 · output 86 · tools 12·15c92971 · TTFT 1.3s · 66.0 tok/s · 2.3 tok/cycle
+03:50:45 Started · request 109 · input 23,669 · cached 23,520 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:50:46 TTFT of request 109: 432.631 ms: own prefill 432.222, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.408958
+03:50:46 Memory: optional claim of request 109 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:48 Done · request 109 · input 23,669 · cached 23,520 · deduplicated 96 · output 176 · tools 12·15c92971 · TTFT 0.4s · 88.8 tok/s · 3.2 tok/cycle
+03:50:48 Started · request 110 · input 24,397 · cached 23,648 · reuse ended: KV matched 192 tokens past the last state · effort absent → xhigh · thinking on
+03:50:49 TTFT of request 110: 1203.46 ms: own prefill 1202.76, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.69929
+03:50:49 Memory: optional claim of request 110 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:55 Done · request 110 · input 24,397 · cached 23,648 · deduplicated 192 · output 466 · tools 12·15c92971 · TTFT 1.2s · 80.1 tok/s · 2.7 tok/cycle
+03:50:55 Started · request 111 · input 24,905 · cached 24,384 · reuse ended: KV matched 448 tokens past the last state · effort absent → xhigh · thinking on
+03:50:55 TTFT of request 111: 879.995 ms: own prefill 879.258, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.736791
+03:50:56 Memory: optional claim of request 111 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:57 Done · request 111 · input 24,905 · cached 24,384 · deduplicated 448 · output 111 · tools 12·15c92971 · TTFT 0.9s · 89.1 tok/s · 3.8 tok/cycle
+03:50:57 Started · request 112 · input 25,721 · cached 24,896 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:50:58 TTFT of request 112: 1331.41 ms: own prefill 1330.75, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.654624
+03:50:58 Memory: optional claim of request 112 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:50:59 Done · request 112 · input 25,721 · cached 24,896 · deduplicated 96 · output 111 · tools 12·15c92971 · TTFT 1.3s · 101.0 tok/s · 3.8 tok/cycle
+03:50:59 Started · request 113 · input 25,874 · cached 25,696 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:51:00 TTFT of request 113: 469.854 ms: own prefill 469.268, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.586542
+03:51:00 Memory: optional claim of request 113 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:01 Done · request 113 · input 25,874 · cached 25,696 · deduplicated 128 · output 123 · tools 12·15c92971 · TTFT 0.5s · 81.3 tok/s · 2.9 tok/cycle
+03:51:01 Started · request 114 · input 26,686 · cached 25,856 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:51:02 TTFT of request 114: 1347.98 ms: own prefill 1347.23, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.755751
+03:51:02 Memory: optional claim of request 114 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:05 Done · request 114 · input 26,686 · cached 25,856 · deduplicated 128 · output 203 · tools 12·15c92971 · TTFT 1.3s · 78.9 tok/s · 2.9 tok/cycle
+03:51:05 Started · request 115 · input 27,578 · cached 26,656 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:51:07 TTFT of request 115: 1483.05 ms: own prefill 1482.35, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.694333
+03:51:07 Memory: optional claim of request 115 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:08 Done · request 115 · input 27,578 · cached 26,656 · deduplicated 224 · output 117 · tools 12·15c92971 · TTFT 1.5s · 100.2 tok/s · 3.8 tok/cycle
+03:51:08 Started · request 116 · input 27,736 · cached 27,552 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:51:08 TTFT of request 116: 465.887 ms: own prefill 465.392, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.495166
+03:51:08 Memory: optional claim of request 116 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:09 Done · request 116 · input 27,736 · cached 27,552 · deduplicated 128 · output 106 · tools 12·15c92971 · TTFT 0.5s · 96.1 tok/s · 3.8 tok/cycle
+03:51:09 Started · request 117 · input 28,427 · cached 27,712 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:51:10 TTFT of request 117: 1196.47 ms: own prefill 1195.83, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.640416
+03:51:11 Memory: optional claim of request 117 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:12 Done · request 117 · input 28,427 · cached 27,712 · deduplicated 128 · output 80 · tools 12·15c92971 · TTFT 1.2s · 74.8 tok/s · 2.7 tok/cycle
+03:51:12 Started · request 118 · input 28,546 · cached 28,416 · reuse ended: KV matched 64 tokens past the last state · effort absent → xhigh · thinking on
+03:51:12 TTFT of request 118: 407.474 ms: own prefill 406.852, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.622376
+03:51:12 Memory: optional claim of request 118 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:13 Done · request 118 · input 28,546 · cached 28,416 · deduplicated 64 · output 140 · tools 12·15c92971 · TTFT 0.4s · 90.8 tok/s · 3.3 tok/cycle
+03:51:13 Started · request 119 · input 29,340 · cached 28,512 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:51:15 TTFT of request 119: 1325.84 ms: own prefill 1325.06, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.779375
+03:51:15 Memory: optional claim of request 119 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:17 Done · request 119 · input 29,340 · cached 28,512 · deduplicated 160 · output 227 · tools 12·15c92971 · TTFT 1.3s · 86.9 tok/s · 3.1 tok/cycle
+03:51:17 Started · request 120 · input 681 · cached 672 · reuse ended: prompt parts from the cache at 672 · effort absent → xhigh · thinking on
+03:51:17 TTFT of request 120: 80.8824 ms: own prefill 71.0349, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.8475
+03:51:18 Memory: optional claim of request 120 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:18 Done · request 120 · input 681 · cached 672 · output 40 · TTFT 0.1s · 128.3 tok/s · 4.4 tok/cycle
+03:51:18 Started · request 121 · input 29,608 · cached 29,312 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:51:18 TTFT of request 121: 586.549 ms: own prefill 579.385, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.16392
+03:51:18 Memory: optional claim of request 121 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:20 Done · request 121 · input 29,608 · cached 29,312 · deduplicated 224 · output 109 · tools 12·15c92971 · TTFT 0.6s · 77.4 tok/s · 3.1 tok/cycle
+03:51:20 Started · request 122 · input 30,364 · cached 29,600 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:51:21 TTFT of request 122: 1278.08 ms: own prefill 1277.38, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.701041
+03:51:21 Memory: optional claim of request 122 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:23 Done · request 122 · input 30,364 · cached 29,600 · deduplicated 96 · output 107 · tools 12·15c92971 · TTFT 1.3s · 60.8 tok/s · 3.9 tok/cycle
+03:51:23 Started · request 123 · input 30,516 · cached 30,336 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:51:23 TTFT of request 123: 654.003 ms: own prefill 653.488, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.515165
+03:51:23 Memory: optional claim of request 123 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:32 Done · request 123 · input 30,516 · cached 30,336 · deduplicated 128 · output 691 · tools 12·15c92971 · TTFT 0.7s · 78.1 tok/s · 2.8 tok/cycle
+03:51:32 Started · request 124 · input 31,759 · cached 30,496 · reuse ended: KV matched 704 tokens past the last state · effort absent → xhigh · thinking on
+03:51:34 TTFT of request 124: 1900.98 ms: own prefill 1900.11, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.87375
+03:51:34 Memory: optional claim of request 124 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:36 Done · request 124 · input 31,759 · cached 30,496 · deduplicated 704 · output 149 · tools 12·15c92971 · TTFT 1.9s · 85.6 tok/s · 3.1 tok/cycle
+03:51:36 Started · request 125 · input 32,460 · cached 31,744 · reuse ended: KV matched 160 tokens past the last state · effort absent → xhigh · thinking on
+03:51:37 TTFT of request 125: 1208.01 ms: own prefill 1207.18, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.830208
+03:51:37 Memory: optional claim of request 125 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:43 Done · request 125 · input 32,460 · cached 31,744 · deduplicated 160 · output 501 · tools 12·15c92971 · TTFT 1.2s · 81.5 tok/s · 2.8 tok/cycle
+03:51:43 Started · request 126 · input 33,551 · cached 32,448 · reuse ended: KV matched 512 tokens past the last state · effort absent → xhigh · thinking on
+03:51:45 TTFT of request 126: 1684.69 ms: own prefill 1683.83, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.856249
+03:51:45 Memory: optional claim of request 126 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:46 Done · request 126 · input 33,551 · cached 32,448 · deduplicated 512 · output 130 · tools 12·15c92971 · TTFT 1.7s · 94.5 tok/s · 3.9 tok/cycle
+03:51:46 Started · request 127 · input 34,386 · cached 33,536 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:51:48 TTFT of request 127: 1388.72 ms: own prefill 1387.89, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.833458
+03:51:48 Memory: optional claim of request 127 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:49 Done · request 127 · input 34,386 · cached 33,536 · deduplicated 128 · output 101 · tools 12·15c92971 · TTFT 1.4s · 89.0 tok/s · 3.7 tok/cycle
+03:51:49 Started · request 128 · input 34,526 · cached 34,368 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:51:49 TTFT of request 128: 439.917 ms: own prefill 439.438, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.479207
+03:51:49 Memory: optional claim of request 128 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:50 Done · request 128 · input 34,526 · cached 34,368 · deduplicated 96 · output 83 · tools 12·15c92971 · TTFT 0.4s · 106.6 tok/s · 4.3 tok/cycle
+03:51:50 Started · request 129 · input 35,298 · cached 34,496 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:51:51 TTFT of request 129: 1331.48 ms: own prefill 1330.57, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.905708
+03:51:52 Memory: optional claim of request 129 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:53 Done · request 129 · input 35,298 · cached 34,496 · deduplicated 96 · output 201 · tools 12·15c92971 · TTFT 1.3s · 97.9 tok/s · 3.7 tok/cycle
+03:51:53 Started · request 130 · input 35,539 · cached 35,264 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:51:54 TTFT of request 130: 583.934 ms: own prefill 583.288, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.645249
+03:51:54 Memory: optional claim of request 130 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:55 Done · request 130 · input 35,539 · cached 35,264 · deduplicated 224 · output 108 · tools 12·15c92971 · TTFT 0.6s · 87.4 tok/s · 4.1 tok/cycle
+03:51:55 Started · request 131 · input 36,232 · cached 35,520 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:51:56 TTFT of request 131: 1224.76 ms: own prefill 1224.01, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.750501
+03:51:57 Memory: optional claim of request 131 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:51:58 Done · request 131 · input 36,232 · cached 35,520 · deduplicated 96 · output 131 · tools 12·15c92971 · TTFT 1.2s · 124.2 tok/s · 5.4 tok/cycle
+03:51:58 Started · request 132 · input 36,405 · cached 36,224 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:51:58 TTFT of request 132: 450.004 ms: own prefill 449.377, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.627708
+03:51:58 Memory: optional claim of request 132 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:03 Done · request 132 · input 36,405 · cached 36,224 · deduplicated 128 · output 403 · tools 12·15c92971 · TTFT 0.5s · 84.8 tok/s · 3.0 tok/cycle
+03:52:03 Started · request 133 · input 37,462 · cached 36,384 · reuse ended: KV matched 416 tokens past the last state · effort absent → xhigh · thinking on
+03:52:04 TTFT of request 133: 1691.99 ms: own prefill 1691.15, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.846
+03:52:04 Memory: optional claim of request 133 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:07 Done · request 133 · input 37,462 · cached 36,384 · deduplicated 416 · output 265 · tools 12·15c92971 · TTFT 1.7s · 104.3 tok/s · 3.8 tok/cycle
+03:52:07 Started · request 134 · input 681 · cached 672 · reuse ended: prompt parts from the cache at 672 · effort absent → xhigh · thinking on
+03:52:07 TTFT of request 134: 77.2421 ms: own prefill 69.8785, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.36367
+03:52:07 Memory: optional claim of request 134 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:07 Done · request 134 · input 681 · cached 672 · output 40 · TTFT 0.1s · 123.8 tok/s · 4.4 tok/cycle
+03:52:07 Started · request 135 · input 37,769 · cached 37,440 · reuse ended: KV matched 256 tokens past the last state · effort absent → xhigh · thinking on
+03:52:08 TTFT of request 135: 651.914 ms: own prefill 644.643, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.2715
+03:52:08 Memory: optional claim of request 135 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:09 Done · request 135 · input 37,769 · cached 37,440 · deduplicated 256 · output 113 · tools 12·15c92971 · TTFT 0.7s · 123.9 tok/s · 5.3 tok/cycle
+03:52:09 Started · request 136 · input 38,529 · cached 37,760 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:10 TTFT of request 136: 1300.9 ms: own prefill 1300.05, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.847709
+03:52:10 Memory: optional claim of request 136 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:11 Done · request 136 · input 38,529 · cached 37,760 · deduplicated 96 · output 92 · tools 12·15c92971 · TTFT 1.3s · 116.7 tok/s · 4.5 tok/cycle
+03:52:11 Started · request 137 · input 38,663 · cached 38,496 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:11 TTFT of request 137: 469.682 ms: own prefill 468.993, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.688625
+03:52:12 Memory: optional claim of request 137 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:13 Done · request 137 · input 38,663 · cached 38,496 · deduplicated 96 · output 123 · tools 12·15c92971 · TTFT 0.5s · 105.7 tok/s · 4.2 tok/cycle
+03:52:13 Started · request 138 · input 39,338 · cached 38,656 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:52:14 TTFT of request 138: 1174.61 ms: own prefill 1173.81, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.801499
+03:52:14 Memory: optional claim of request 138 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:15 Done · request 138 · input 39,338 · cached 38,656 · deduplicated 128 · output 218 · tools 12·15c92971 · TTFT 1.2s · 157.1 tok/s · 6.4 tok/cycle
+03:52:15 Started · request 139 · input 39,598 · cached 39,328 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:52:16 TTFT of request 139: 573.32 ms: own prefill 572.752, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.567624
+03:52:16 Memory: optional claim of request 139 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:17 Done · request 139 · input 39,598 · cached 39,328 · deduplicated 224 · output 112 · tools 12·15c92971 · TTFT 0.6s · 115.3 tok/s · 5.3 tok/cycle
+03:52:17 Started · request 140 · input 40,415 · cached 39,584 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:18 TTFT of request 140: 1381.18 ms: own prefill 1380.27, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.903416
+03:52:18 Memory: optional claim of request 140 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:19 Done · request 140 · input 40,415 · cached 39,584 · deduplicated 96 · output 129 · tools 12·15c92971 · TTFT 1.4s · 145.5 tok/s · 6.4 tok/cycle
+03:52:19 Started · request 141 · input 40,586 · cached 40,384 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:52:20 TTFT of request 141: 520.989 ms: own prefill 520.337, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.652875
+03:52:20 Memory: optional claim of request 141 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:20 Done · request 141 · input 40,586 · cached 40,384 · deduplicated 128 · output 92 · tools 12·15c92971 · TTFT 0.5s · 103.4 tok/s · 4.0 tok/cycle
+03:52:20 Started · request 142 · input 41,367 · cached 40,576 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:22 TTFT of request 142: 1345.46 ms: own prefill 1344.53, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.926792
+03:52:22 Memory: optional claim of request 142 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:23 Done · request 142 · input 41,367 · cached 40,576 · deduplicated 96 · output 112 · tools 12·15c92971 · TTFT 1.3s · 111.5 tok/s · 4.1 tok/cycle
+03:52:23 Started · request 143 · input 41,520 · cached 41,344 · reuse ended: KV matched 128 tokens past the last state · effort absent → xhigh · thinking on
+03:52:23 TTFT of request 143: 435.61 ms: own prefill 435.07, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.539459
+03:52:23 Memory: optional claim of request 143 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:24 Done · request 143 · input 41,520 · cached 41,344 · deduplicated 128 · output 110 · tools 12·15c92971 · TTFT 0.4s · 148.3 tok/s · 6.8 tok/cycle
+03:52:24 Started · request 144 · input 42,215 · cached 41,504 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:25 TTFT of request 144: 1213.05 ms: own prefill 1212.2, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.858666
+03:52:25 Memory: optional claim of request 144 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:26 Done · request 144 · input 42,215 · cached 41,504 · deduplicated 96 · output 91 · tools 12·15c92971 · TTFT 1.2s · 151.4 tok/s · 6.4 tok/cycle
+03:52:26 Started · request 145 · input 42,345 · cached 42,208 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:26 TTFT of request 145: 394.921 ms: own prefill 394.391, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.529376
+03:52:26 Memory: optional claim of request 145 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:27 Done · request 145 · input 42,345 · cached 42,208 · deduplicated 96 · output 102 · tools 12·15c92971 · TTFT 0.4s · 139.7 tok/s · 5.9 tok/cycle
+03:52:27 Started · request 146 · input 43,101 · cached 42,336 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:28 TTFT of request 146: 1257.31 ms: own prefill 1256.38, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.928376
+03:52:28 Memory: optional claim of request 146 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:29 Done · request 146 · input 43,101 · cached 42,336 · deduplicated 96 · output 196 · tools 12·15c92971 · TTFT 1.3s · 165.0 tok/s · 7.2 tok/cycle
+03:52:29 Started · request 147 · input 681 · cached 672 · reuse ended: prompt parts from the cache at 672 · effort absent → xhigh · thinking on
+03:52:29 TTFT of request 147: 74.3864 ms: own prefill 67.1978, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.18858
+03:52:29 Memory: optional claim of request 147 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:30 Done · request 147 · input 681 · cached 672 · deduplicated 32 · output 40 · TTFT 0.1s · 115.2 tok/s · 5.3 tok/cycle
+03:52:30 Started · request 148 · input 43,338 · cached 43,072 · reuse ended: KV matched 224 tokens past the last state · effort absent → xhigh · thinking on
+03:52:30 TTFT of request 148: 566.023 ms: own prefill 558.391, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 7.63221
+03:52:30 Memory: optional claim of request 148 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:31 Done · request 148 · input 43,338 · cached 43,072 · deduplicated 224 · output 108 · tools 12·15c92971 · TTFT 0.6s · 98.7 tok/s · 4.4 tok/cycle
+03:52:31 Started · request 149 · input 44,093 · cached 43,328 · reuse ended: KV matched 96 tokens past the last state · effort absent → xhigh · thinking on
+03:52:33 TTFT of request 149: 1304.83 ms: own prefill 1303.89, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.941624
+03:52:33 Memory: optional claim of request 149 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+03:52:33 Done · request 149 · input 44,093 · cached 43,328 · deduplicated 96 · output 101 · tools 12·15c92971 · TTFT 1.3s · 146.9 tok/s · 6.7 tok/cycle

@@ -54,9 +54,15 @@ chmod +x "$M/splash/splash" "$M/splash/servir-splash.sh" "$M/servir-qwen4-ora.sh
 "$M/splash/splash" --version
 
 echo "== Borrador DFlash2 de Splash (754 MB)"
+# Revisión fija, como los pesos. Splash busca el borrador en la caché de Hugging Face por la revisión que registra
+# refs/main, así que se escribe a mano: sin esa referencia no lo encuentra.
+REV_BORRADOR=c5a9152602aa9af9165e518f1df3aa09688217fe
 HF_HUB_CACHE="$M/splash/hf" HF_HUB_DISABLE_TELEMETRY=1 "$M/splash/splash-1.8.0-arm64-macos26/python/bin/python3" -s -c "
 from huggingface_hub import snapshot_download
-print(' ', snapshot_download('incoai/Qwen4-35B-A3B-DFlash2', allow_patterns=['config.json', 'model.safetensors', 'LICENSE', 'README.md']))"
+print(' ', snapshot_download('incoai/Qwen4-35B-A3B-DFlash2', revision='$REV_BORRADOR', allow_patterns=['config.json', 'model.safetensors', 'LICENSE', 'README.md']))"
+BORRADOR="$M/splash/hf/models--incoai--Qwen4-35B-A3B-DFlash2"
+[ "$(shasum -a 256 "$BORRADOR/snapshots/$REV_BORRADOR/model.safetensors" | cut -d' ' -f1)" = "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1" ] && echo "  bien: model.safetensors" || { echo "  FALLO: la huella del borrador no coincide"; exit 1; }
+mkdir -p "$BORRADOR/refs"; printf '%s' "$REV_BORRADOR" > "$BORRADOR/refs/main"
 
 echo "== Pesos de Ora 3.5bpw (27 GB) y proyectores de visión (1,8 GB)"
 D="$M/gguf/Qwen4-35B-A3B-Ora-3.5bpw"

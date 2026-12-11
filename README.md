@@ -36,6 +36,7 @@ Si vas a pedirle a un agente que lo monte, dale `AGENTS.md`: tiene los pasos, la
 | `app-menu/` | App de la barra de menús (SwiftUI): estado, modelo, motor, contexto y razonamiento |
 | `clientes/` | Cómo conectarlo a pi, OpenCode, Codex, DeepSeek Harness, Freehand y T3 Code |
 | `docs/` | Medidas, el benchmark nocturno (16 configuraciones y cuatro harness), problemas conocidos y la alternativa con ISTA IQ3_XXS |
+| `benchmarks/` | El harness de los benchmarks y los datos brutos, para repetirlos |
 
 ![App de la barra de menús](docs/app.png)
 

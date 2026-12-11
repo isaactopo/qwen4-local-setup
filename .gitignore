@@ -2,3 +2,5 @@
 build/
 *.log
 *.antes-*
+resultados/
+__pycache__/

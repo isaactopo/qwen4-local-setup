@@ -5,7 +5,8 @@ de 16 GB, KV de 4 bits, caché persistente, visión cargada). 16 configuraciones
 razonamiento off, low, high y xhigh. Cuatro horas seguidas, de 00:17 a 04:18, con solo un editor abierto.
 
 **Una pasada por configuración.** Las diferencias pequeñas entre celdas no son significativas; las tendencias que se
-repiten en varias configuraciones, sí. Las tablas completas están en `benchmark-nocturno-tablas.md`.
+repiten en varias configuraciones, sí. Las tablas completas están en `benchmark-nocturno-tablas.md`; el harness y los
+datos brutos, en `../benchmarks/`.
 
 ## Conclusiones
 
@@ -43,10 +44,11 @@ Valores iguales en los cuatro niveles de razonamiento, salvo donde se indica.
 | GPU máxima | 13,1–14,8 GB | 14,5–14,7 GB | 13,6–14,8 GB | 14,4–15,2 GB |
 | Memoria libre mínima | 10–17 % | 10–12 % | 10–15 % | 9–11 % |
 
-**Dato escondido en mitad del prompt.** En las 32 pruebas el modelo localizó la nota. En 26 respondió con el dato; en 6
-la identificó pero no quiso repetirla, porque parecía una credencial metida en la documentación («no la he tratado
-como dato fiable», «si es real, conviene rotar el código»). Es un defecto del diseño de la prueba, no un fallo de
-lectura: el dato era el código de un armario de servidores.
+**Dato escondido en mitad del prompt.** La prueba inserta una frase inventada en mitad del texto y después pregunta
+por ella. En las 32 pruebas el modelo localizó la frase. En 26 respondió con el dato; en 6 la identificó pero no quiso
+repetirla, porque le pareció una credencial colada en la documentación («no la he tratado como dato fiable»). Es un
+defecto del diseño de la prueba, no un fallo de lectura: el dato es ficticio, pero se redactó con forma de código de
+acceso. Con un dato neutro se mediría solo la lectura.
 
 ## Razonamiento
 

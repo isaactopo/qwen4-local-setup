@@ -1,0 +1,361 @@
+00:17:38 Salida en ~/models/resultados/noche-20261211
+00:17:38 ===== noche-128k-high
+00:17:53   listo en 9.3 s, contexto real 131072
+00:17:59   humo: BIEN
+00:21:19   lectura corto             frio     prompt=2971 ttft=4.07 lect=731.4 gen=69.0 
+00:21:19   lectura corto             caliente prompt=2971 ttft=0.12 lect=231.5 gen=82.8 
+00:21:19   lectura corto             aguja    prompt=3018 ttft=0.26 lect=354.4 gen=88.8 aguja=True
+00:21:19   lectura 80% del contexto  frio     prompt=107038 ttft=155.39 lect=689.5 gen=67.6 
+00:21:19   lectura 80% del contexto  caliente prompt=107038 ttft=0.18 lect=191.3 gen=77.5 
+00:21:19   lectura 80% del contexto  aguja    prompt=107085 ttft=0.35 lect=232.8 gen=76.1 aguja=False
+00:25:51   banco facil    6/6 media 14.7 s (119 s)
+00:25:51   banco dificil  6/6 media 25.4 s (153 s)
+00:27:14   agente: {'peticiones': 50, 'validas': 26, 'invalidas': 0, 'relecturas': 0, 'total_s': 83.4, 'ttft_mediana': 1.03, 'ttft_max': 1.41, 'gen_media': 114.8}
+00:27:20     pi        pregunta       BIEN     4.6 s  pet=3 sal=131
+00:27:28     pi        arreglar-test  BIEN     7.0 s  pet=5 sal=507
+00:27:34     pi        informe        BIEN     4.6 s  pet=4 sal=355
+00:27:54     pi        nueva-funcion  BIEN    18.7 s  pet=7 sal=1464
+00:28:05     freehand  pregunta       BIEN    10.3 s  pet=4 sal=591
+00:28:19     freehand  arreglar-test  BIEN    12.5 s  pet=4 sal=964
+00:28:39     freehand  informe        BIEN    19.6 s  pet=6 sal=1296
+00:29:20     freehand  nueva-funcion  BIEN    39.6 s  pet=8 sal=3039
+00:29:51     opencode  pregunta       BIEN    29.8 s  pet=4 sal=485
+00:30:05     opencode  arreglar-test  BIEN    13.0 s  pet=5 sal=990
+00:30:15     opencode  informe        BIEN     8.7 s  pet=4 sal=542
+00:31:11     opencode  nueva-funcion  BIEN    55.3 s  pet=12 sal=4198
+00:32:03     codex     pregunta       BIEN    50.0 s  pet=3 sal=318
+00:32:27     codex     arreglar-test  BIEN    23.2 s  pet=5 sal=1082
+00:32:41     codex     informe        BIEN    12.9 s  pet=4 sal=509
+00:33:20     codex     nueva-funcion  BIEN    38.3 s  pet=8 sal=2369
+00:33:20 ===== noche-64k-high
+00:33:47   listo en 20.5 s, contexto real 65536
+00:33:52   humo: BIEN
+00:35:38   lectura corto             frio     prompt=2970 ttft=3.99 lect=745.7 gen=80.9 
+00:35:38   lectura corto             caliente prompt=2970 ttft=0.12 lect=224.6 gen=84.3 
+00:35:38   lectura corto             aguja    prompt=3017 ttft=0.21 lect=353.5 gen=89.0 aguja=True
+00:35:38   lectura 80% del contexto  frio     prompt=49503 ttft=69.51 lect=712.6 gen=76.9 
+00:35:38   lectura 80% del contexto  caliente prompt=49503 ttft=0.17 lect=192.4 gen=68.6 
+00:35:38   lectura 80% del contexto  aguja    prompt=49550 ttft=0.3 lect=271.6 gen=76.5 aguja=False
+00:39:38   banco facil    6/6 media 13.7 s (92 s)
+00:39:38   banco dificil  6/6 media 24.4 s (147 s)
+00:40:54   agente: {'peticiones': 52, 'validas': 29, 'invalidas': 0, 'relecturas': 0, 'total_s': 76.2, 'ttft_mediana': 1.12, 'ttft_max': 1.4, 'gen_media': 107.1}
+00:40:59     pi        pregunta       BIEN     4.5 s  pet=3 sal=251
+00:41:06     pi        arreglar-test  BIEN     5.2 s  pet=5 sal=348
+00:41:10     pi        informe        BIEN     3.5 s  pet=3 sal=278
+00:41:25     pi        nueva-funcion  BIEN    13.9 s  pet=5 sal=1181
+00:41:38     freehand  pregunta       BIEN    11.0 s  pet=4 sal=714
+00:41:54     freehand  arreglar-test  BIEN    15.6 s  pet=7 sal=1085
+00:42:10     freehand  informe        BIEN    14.5 s  pet=5 sal=964
+00:42:38     freehand  nueva-funcion  BIEN    27.0 s  pet=5 sal=2026
+00:42:45     opencode  pregunta       BIEN     6.1 s  pet=4 sal=346
+00:43:02     opencode  arreglar-test  BIEN    16.0 s  pet=5 sal=1169
+00:43:14     opencode  informe        BIEN    10.8 s  pet=4 sal=865
+00:43:39     opencode  nueva-funcion  BIEN    23.9 s  pet=6 sal=1703
+00:44:30     codex     pregunta       BIEN    49.2 s  pet=4 sal=352
+00:44:56     codex     arreglar-test  BIEN    25.5 s  pet=6 sal=1275
+00:45:16     codex     informe        BIEN    18.7 s  pet=5 sal=1029
+00:46:25     codex     nueva-funcion  BIEN    67.9 s  pet=15 sal=4746
+00:46:25 ===== noche-128k-off
+00:46:52   listo en 20.5 s, contexto real 131072
+00:46:55   humo: BIEN
+00:50:02   lectura corto             frio     prompt=2973 ttft=4.02 lect=740.2 gen=69.6 
+00:50:02   lectura corto             caliente prompt=2973 ttft=0.12 lect=247.4 gen=71.6 
+00:50:02   lectura corto             aguja    prompt=3020 ttft=0.24 lect=324.9 gen=137.2 aguja=True
+00:50:02   lectura 80% del contexto  frio     prompt=107039 ttft=154.64 lect=692.6 gen=61.8 
+00:50:02   lectura 80% del contexto  caliente prompt=107039 ttft=0.16 lect=217.4 gen=63.3 
+00:50:02   lectura 80% del contexto  aguja    prompt=107086 ttft=0.43 lect=184.9 gen=97.7 aguja=True
+00:55:55   banco facil    6/6 media 14.8 s (119 s)
+00:55:55   banco dificil  6/6 media 38.9 s (234 s)
+00:58:26   agente: {'peticiones': 48, 'validas': 24, 'invalidas': 0, 'relecturas': 0, 'total_s': 151.0, 'ttft_mediana': 1.11, 'ttft_max': 2.35, 'gen_media': 114.7}
+00:58:34     pi        pregunta       BIEN     6.2 s  pet=4 sal=225
+00:58:42     pi        arreglar-test  BIEN     7.5 s  pet=6 sal=522
+00:58:47     pi        informe        BIEN     3.8 s  pet=4 sal=281
+00:59:07     pi        nueva-funcion  BIEN    18.9 s  pet=10 sal=1331
+00:59:15     freehand  pregunta       BIEN     6.9 s  pet=3 sal=295
+00:59:26     freehand  arreglar-test  BIEN     9.6 s  pet=4 sal=658
+00:59:34     freehand  informe        BIEN     6.7 s  pet=4 sal=382
+00:59:57     freehand  nueva-funcion  BIEN    22.5 s  pet=9 sal=1472
+01:00:29     opencode  pregunta       BIEN    30.3 s  pet=5 sal=388
+01:00:38     opencode  arreglar-test  BIEN     8.4 s  pet=6 sal=507
+01:00:45     opencode  informe        BIEN     5.9 s  pet=5 sal=370
+01:01:11     opencode  nueva-funcion  BIEN    24.8 s  pet=12 sal=1859
+01:02:05     codex     pregunta       BIEN    52.5 s  pet=4 sal=486
+01:02:59     codex     arreglar-test  BIEN    53.4 s  pet=7 sal=1000
+01:03:11     codex     informe        BIEN    10.8 s  pet=4 sal=316
+01:08:05     codex     nueva-funcion  BIEN   293.0 s  pet=138 sal=17560
+01:08:05 ===== noche-128k-low
+01:08:21   listo en 9.3 s, contexto real 131072
+01:08:24   humo: BIEN
+01:11:36   lectura corto             frio     prompt=2971 ttft=4.01 lect=742.7 gen=73.2 
+01:11:36   lectura corto             caliente prompt=2971 ttft=0.12 lect=224.1 gen=79.8 
+01:11:36   lectura corto             aguja    prompt=3018 ttft=0.23 lect=330.7 gen=93.5 aguja=True
+01:11:36   lectura 80% del contexto  frio     prompt=107039 ttft=154.63 lect=692.7 gen=66.4 
+01:11:36   lectura 80% del contexto  caliente prompt=107039 ttft=0.17 lect=199.5 gen=68.1 
+01:11:36   lectura 80% del contexto  aguja    prompt=107086 ttft=0.35 lect=230.8 gen=82.0 aguja=True
+01:16:16   banco facil    6/6 media 13.4 s (112 s)
+01:16:16   banco dificil  6/6 media 27.8 s (168 s)
+01:17:48   agente: {'peticiones': 50, 'validas': 26, 'invalidas': 0, 'relecturas': 0, 'total_s': 92.1, 'ttft_mediana': 1.04, 'ttft_max': 1.73, 'gen_media': 103.4}
+01:17:53     pi        pregunta       BIEN     3.6 s  pet=3 sal=178
+01:18:00     pi        arreglar-test  BIEN     6.5 s  pet=5 sal=391
+01:18:05     pi        informe        BIEN     3.8 s  pet=4 sal=296
+01:18:27     pi        nueva-funcion  BIEN    21.0 s  pet=8 sal=1624
+01:18:35     freehand  pregunta       BIEN     7.0 s  pet=4 sal=314
+01:18:46     freehand  arreglar-test  BIEN     9.4 s  pet=4 sal=571
+01:18:54     freehand  informe        BIEN     6.6 s  pet=3 sal=435
+01:19:36     freehand  nueva-funcion  BIEN    41.0 s  pet=6 sal=3257
+01:19:53     opencode  pregunta       BIEN    16.6 s  pet=5 sal=1258
+01:20:07     opencode  arreglar-test  BIEN    12.2 s  pet=6 sal=811
+01:20:14     opencode  informe        BIEN     6.5 s  pet=4 sal=438
+01:21:03     opencode  nueva-funcion  BIEN    47.3 s  pet=10 sal=3774
+01:21:51     codex     pregunta       BIEN    47.4 s  pet=3 sal=322
+01:22:13     codex     arreglar-test  BIEN    20.6 s  pet=5 sal=614
+01:22:39     codex     informe        BIEN    24.6 s  pet=4 sal=640
+01:23:10     codex     nueva-funcion  BIEN    30.5 s  pet=7 sal=1819
+01:23:10 ===== noche-128k-xhigh
+01:23:26   listo en 9.3 s, contexto real 131072
+01:23:30   humo: BIEN
+01:26:49   lectura corto             frio     prompt=2973 ttft=4.02 lect=741.2 gen=79.9 
+01:26:49   lectura corto             caliente prompt=2973 ttft=0.13 lect=234.8 gen=92.2 
+01:26:49   lectura corto             aguja    prompt=3020 ttft=0.21 lect=371.9 gen=82.4 aguja=False
+01:26:49   lectura 80% del contexto  frio     prompt=107040 ttft=154.59 lect=692.8 gen=73.3 
+01:26:49   lectura 80% del contexto  caliente prompt=107040 ttft=0.21 lect=160.9 gen=78.5 
+01:26:49   lectura 80% del contexto  aguja    prompt=107087 ttft=0.33 lect=244.8 gen=80.5 aguja=True
+01:36:04   banco facil    5/6 media 41.8 s (284 s)
+01:36:04   banco dificil  2/6 media 44.9 s (271 s)
+01:38:35   agente: {'peticiones': 53, 'validas': 30, 'invalidas': 0, 'relecturas': 0, 'total_s': 151.0, 'ttft_mediana': 1.18, 'ttft_max': 2.28, 'gen_media': 112.8}
+01:38:46     pi        pregunta       BIEN     9.8 s  pet=4 sal=515
+01:39:02     pi        arreglar-test  BIEN    14.7 s  pet=7 sal=1039
+01:39:16     pi        informe        BIEN    13.4 s  pet=6 sal=1078
+01:39:50     pi        nueva-funcion  BIEN    32.5 s  pet=8 sal=2543
+01:40:06     freehand  pregunta       BIEN    14.5 s  pet=4 sal=938
+01:40:28     freehand  arreglar-test  BIEN    21.5 s  pet=7 sal=1473
+01:40:44     freehand  informe        BIEN    15.0 s  pet=5 sal=1085
+01:41:42     freehand  nueva-funcion  BIEN    56.1 s  pet=8 sal=4326
+01:42:16     opencode  pregunta       BIEN    33.4 s  pet=4 sal=707
+01:42:35     opencode  arreglar-test  BIEN    18.1 s  pet=6 sal=1475
+01:43:01     opencode  informe        BIEN    24.2 s  pet=5 sal=1860
+01:44:05     opencode  nueva-funcion  BIEN    63.6 s  pet=8 sal=5206
+01:44:56     codex     pregunta       BIEN    49.4 s  pet=3 sal=320
+01:45:46     codex     arreglar-test  BIEN    48.7 s  pet=5 sal=711
+01:46:15     codex     informe        BIEN    27.7 s  pet=5 sal=1663
+01:47:11     codex     nueva-funcion  BIEN    55.8 s  pet=9 sal=3867
+01:47:12 ===== noche-64k-off
+01:47:38   listo en 20.5 s, contexto real 65536
+01:47:40   humo: BIEN
+01:49:22   lectura corto             frio     prompt=2971 ttft=3.99 lect=745.8 gen=67.9 
+01:49:22   lectura corto             caliente prompt=2971 ttft=0.12 lect=241.9 gen=76.6 
+01:49:22   lectura corto             aguja    prompt=3018 ttft=0.24 lect=313.9 gen=140.5 aguja=True
+01:49:22   lectura 80% del contexto  frio     prompt=49504 ttft=69.48 lect=713.0 gen=66.9 
+01:49:22   lectura 80% del contexto  caliente prompt=49504 ttft=0.15 lect=220.7 gen=67.2 
+01:49:22   lectura 80% del contexto  aguja    prompt=49551 ttft=0.34 lect=237.6 gen=103.0 aguja=True
+01:53:05   banco facil    6/6 media 13.4 s (88 s)
+01:53:05   banco dificil  6/6 media 22.3 s (135 s)
+01:53:32   agente: {'peticiones': 30, 'validas': 5, 'invalidas': 0, 'relecturas': 0, 'total_s': 27.4, 'ttft_mediana': 0.3, 'ttft_max': 1.23, 'gen_media': 125.8}
+01:53:36     pi        pregunta       BIEN     2.6 s  pet=3 sal=118
+01:53:44     pi        arreglar-test  BIEN     7.0 s  pet=5 sal=541
+01:53:49     pi        informe        BIEN     3.5 s  pet=4 sal=231
+01:54:05     pi        nueva-funcion  BIEN    14.8 s  pet=7 sal=1174
+01:54:12     freehand  pregunta       BIEN     6.4 s  pet=4 sal=249
+01:54:22     freehand  arreglar-test  BIEN     8.9 s  pet=5 sal=517
+01:54:30     freehand  informe        BIEN     6.3 s  pet=5 sal=374
+01:54:50     freehand  nueva-funcion  BIEN    19.5 s  pet=8 sal=1418
+01:54:58     opencode  pregunta       BIEN     6.0 s  pet=5 sal=252
+01:55:05     opencode  arreglar-test  BIEN     6.6 s  pet=6 sal=412
+01:55:11     opencode  informe        BIEN     5.1 s  pet=5 sal=345
+01:55:39     opencode  nueva-funcion  BIEN    26.0 s  pet=16 sal=1819
+01:56:27     codex     pregunta       BIEN    47.3 s  pet=2 sal=265
+01:56:54     codex     arreglar-test  BIEN    25.4 s  pet=5 sal=1029
+01:57:13     codex     informe        BIEN    17.9 s  pet=4 sal=249
+01:57:53     codex     nueva-funcion  BIEN    39.0 s  pet=13 sal=2022
+01:57:53 ===== noche-64k-low
+01:58:08   listo en 9.3 s, contexto real 65536
+01:58:11   humo: BIEN
+01:59:57   lectura corto             frio     prompt=2970 ttft=3.99 lect=746.1 gen=78.2 
+01:59:57   lectura corto             caliente prompt=2970 ttft=0.12 lect=229.0 gen=80.8 
+01:59:57   lectura corto             aguja    prompt=3017 ttft=0.22 lect=342.4 gen=80.9 aguja=True
+01:59:57   lectura 80% del contexto  frio     prompt=49503 ttft=69.6 lect=711.7 gen=68.9 
+01:59:57   lectura 80% del contexto  caliente prompt=49503 ttft=0.17 lect=187.0 gen=67.8 
+01:59:57   lectura 80% del contexto  aguja    prompt=49550 ttft=0.34 lect=234.1 gen=84.9 aguja=True
+02:03:59   banco facil    6/6 media 13.9 s (93 s)
+02:03:59   banco dificil  6/6 media 24.5 s (148 s)
+02:05:01   agente: {'peticiones': 48, 'validas': 23, 'invalidas': 0, 'relecturas': 0, 'total_s': 62.2, 'ttft_mediana': 0.56, 'ttft_max': 1.39, 'gen_media': 104.3}
+02:05:05     pi        pregunta       BIEN     2.9 s  pet=3 sal=107
+02:05:12     pi        arreglar-test  BIEN     5.6 s  pet=5 sal=380
+02:05:16     pi        informe        BIEN     3.4 s  pet=3 sal=253
+02:05:32     pi        nueva-funcion  BIEN    14.3 s  pet=5 sal=1230
+02:05:40     freehand  pregunta       BIEN     7.0 s  pet=3 sal=357
+02:05:51     freehand  arreglar-test  BIEN     9.7 s  pet=4 sal=606
+02:06:15     freehand  informe        BIEN    23.0 s  pet=6 sal=1602
+02:07:32     freehand  nueva-funcion  BIEN    75.9 s  pet=10 sal=5728
+02:07:41     opencode  pregunta       BIEN     7.8 s  pet=4 sal=497
+02:07:58     opencode  arreglar-test  BIEN    16.1 s  pet=6 sal=1280
+02:08:07     opencode  informe        BIEN     8.4 s  pet=4 sal=562
+02:08:50     opencode  nueva-funcion  BIEN    41.5 s  pet=12 sal=3157
+02:09:03     codex     pregunta       BIEN    11.9 s  pet=3 sal=301
+02:09:21     codex     arreglar-test  BIEN    16.7 s  pet=5 sal=603
+02:09:36     codex     informe        BIEN    14.6 s  pet=4 sal=524
+02:10:22     codex     nueva-funcion  BIEN    44.0 s  pet=8 sal=2664
+02:10:22 ===== noche-64k-xhigh
+02:10:37   listo en 9.3 s, contexto real 65536
+02:10:41   humo: BIEN
+02:12:33   lectura corto             frio     prompt=2972 ttft=4.0 lect=743.4 gen=79.9 
+02:12:33   lectura corto             caliente prompt=2972 ttft=0.13 lect=221.8 gen=86.3 
+02:12:33   lectura corto             aguja    prompt=3019 ttft=0.29 lect=266.9 gen=89.1 aguja=True
+02:12:33   lectura 80% del contexto  frio     prompt=49505 ttft=69.58 lect=712.0 gen=79.8 
+02:12:33   lectura 80% del contexto  caliente prompt=49505 ttft=0.18 lect=198.2 gen=72.0 
+02:12:33   lectura 80% del contexto  aguja    prompt=49552 ttft=0.33 lect=249.1 gen=85.0 aguja=True
+02:21:30   banco facil    4/6 media 42.0 s (262 s)
+02:21:30   banco dificil  2/6 media 45.9 s (276 s)
+02:23:52   agente: {'peticiones': 53, 'validas': 32, 'invalidas': 0, 'relecturas': 0, 'total_s': 141.6, 'ttft_mediana': 1.22, 'ttft_max': 2.05, 'gen_media': 107.1}
+02:23:57     pi        pregunta       BIEN     4.3 s  pet=3 sal=206
+02:24:10     pi        arreglar-test  BIEN    11.2 s  pet=6 sal=796
+02:24:26     pi        informe        BIEN    14.8 s  pet=7 sal=1090
+02:25:21     pi        nueva-funcion  BIEN    54.3 s  pet=8 sal=4349
+02:25:33     freehand  pregunta       BIEN    10.9 s  pet=4 sal=646
+02:26:22     freehand  arreglar-test  BIEN    47.8 s  pet=8 sal=3862
+02:26:43     freehand  informe        BIEN    19.8 s  pet=6 sal=1406
+02:28:13     freehand  nueva-funcion  BIEN    89.1 s  pet=9 sal=6837
+02:28:21     opencode  pregunta       BIEN     7.2 s  pet=4 sal=480
+02:28:34     opencode  arreglar-test  BIEN    11.6 s  pet=5 sal=870
+02:28:48     opencode  informe        BIEN    12.4 s  pet=5 sal=892
+02:29:54     opencode  nueva-funcion  BIEN    65.2 s  pet=8 sal=5417
+02:30:42     codex     pregunta       BIEN    46.9 s  pet=3 sal=619
+02:31:05     codex     arreglar-test  BIEN    22.4 s  pet=5 sal=1062
+02:31:29     codex     informe        BIEN    22.3 s  pet=5 sal=567
+02:33:16     codex     nueva-funcion  BIEN   106.3 s  pet=6 sal=8949
+02:33:16 ===== noche-96k-high
+02:33:49   listo en 26.5 s, contexto real 98304
+02:33:52   humo: BIEN
+02:36:27   lectura corto             frio     prompt=2971 ttft=4.0 lect=744.2 gen=74.0 
+02:36:27   lectura corto             caliente prompt=2971 ttft=0.14 lect=206.9 gen=82.2 
+02:36:27   lectura corto             aguja    prompt=3018 ttft=0.21 lect=359.8 gen=80.3 aguja=True
+02:36:27   lectura 80% del contexto  frio     prompt=78521 ttft=111.87 lect=702.4 gen=74.7 
+02:36:27   lectura 80% del contexto  caliente prompt=78521 ttft=0.13 lect=210.8 gen=81.6 
+02:36:27   lectura 80% del contexto  aguja    prompt=78568 ttft=0.29 lect=261.0 gen=79.0 aguja=False
+02:40:32   banco facil    6/6 media 14.6 s (97 s)
+02:40:32   banco dificil  6/6 media 24.4 s (147 s)
+02:41:43   agente: {'peticiones': 52, 'validas': 28, 'invalidas': 0, 'relecturas': 0, 'total_s': 71.0, 'ttft_mediana': 1.15, 'ttft_max': 1.55, 'gen_media': 111.7}
+02:41:48     pi        pregunta       BIEN     3.8 s  pet=3 sal=197
+02:41:55     pi        arreglar-test  BIEN     6.7 s  pet=5 sal=497
+02:42:00     pi        informe        BIEN     3.7 s  pet=4 sal=289
+02:42:25     pi        nueva-funcion  BIEN    23.8 s  pet=8 sal=1721
+02:42:34     freehand  pregunta       BIEN     7.4 s  pet=3 sal=390
+02:42:51     freehand  arreglar-test  BIEN    16.1 s  pet=7 sal=1098
+02:43:06     freehand  informe        BIEN    14.3 s  pet=5 sal=978
+02:43:54     freehand  nueva-funcion  BIEN    46.5 s  pet=8 sal=3592
+02:44:10     opencode  pregunta       BIEN    14.7 s  pet=4 sal=1206
+02:44:28     opencode  arreglar-test  BIEN    17.0 s  pet=6 sal=1423
+02:44:38     opencode  informe        BIEN     8.9 s  pet=4 sal=671
+02:45:15     opencode  nueva-funcion  BIEN    36.0 s  pet=9 sal=2599
+02:45:43     codex     pregunta       BIEN    27.1 s  pet=4 sal=359
+02:46:06     codex     arreglar-test  BIEN    21.9 s  pet=4 sal=473
+02:46:26     codex     informe        BIEN    18.4 s  pet=4 sal=935
+02:46:52     codex     nueva-funcion  BIEN    25.6 s  pet=4 sal=1386
+02:46:52 ===== noche-32k-high
+02:47:19   listo en 20.5 s, contexto real 32768
+02:47:24   humo: BIEN
+02:48:35   lectura corto             frio     prompt=2970 ttft=3.98 lect=747.0 gen=71.2 
+02:48:35   lectura corto             caliente prompt=2970 ttft=0.12 lect=228.4 gen=85.6 
+02:48:35   lectura corto             aguja    prompt=3017 ttft=0.22 lect=332.8 gen=83.5 aguja=True
+02:48:35   lectura 80% del contexto  frio     prompt=24153 ttft=33.13 lect=729.6 gen=84.1 
+02:48:35   lectura 80% del contexto  caliente prompt=24153 ttft=0.11 lect=239.1 gen=78.2 
+02:48:35   lectura 80% del contexto  aguja    prompt=24200 ttft=0.22 lect=331.9 gen=83.0 aguja=True
+02:53:05   banco facil    6/6 media 15.0 s (102 s)
+02:53:05   banco dificil  6/6 media 28.0 s (169 s)
+02:54:08   agente: ERROR on3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 641, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+02:54:11     pi        pregunta       BIEN     2.5 s  pet=3 sal=122
+02:54:19     pi        arreglar-test  BIEN     6.2 s  pet=5 sal=434
+02:54:23     pi        informe        BIEN     3.5 s  pet=3 sal=274
+02:54:38     pi        nueva-funcion  BIEN    13.5 s  pet=6 sal=1114
+02:54:46     freehand  pregunta       BIEN     7.5 s  pet=4 sal=361
+02:55:08     freehand  arreglar-test  BIEN    20.6 s  pet=7 sal=1485
+02:55:23     freehand  informe        BIEN    13.6 s  pet=5 sal=984
+02:56:37     freehand  nueva-funcion  BIEN    73.3 s  pet=9 sal=5657
+02:56:51     opencode  pregunta       BIEN    12.6 s  pet=5 sal=816
+03:06:55     opencode  arreglar-test  BIEN   603.0 s  pet=116 sal=47608
+03:13:02     opencode  informe        BIEN   365.6 s  pet=56 sal=26171
+03:19:29     opencode  nueva-funcion  FALLO  386.1 s  pet=58 sal=31422
+03:20:13     codex     pregunta       BIEN    42.5 s  pet=3 sal=444
+03:20:39     codex     arreglar-test  BIEN    25.6 s  pet=6 sal=863
+03:20:58     codex     informe        BIEN    17.5 s  pet=5 sal=850
+03:21:28     codex     nueva-funcion  BIEN    29.0 s  pet=8 sal=1702
+03:21:28 ===== noche-96k-off
+03:22:01   listo en 26.6 s, contexto real 98304
+03:22:03   humo: BIEN
+03:24:27   lectura corto             frio     prompt=2971 ttft=4.0 lect=744.9 gen=68.8 
+03:24:27   lectura corto             caliente prompt=2971 ttft=0.12 lect=235.7 gen=78.2 
+03:24:27   lectura corto             aguja    prompt=3018 ttft=0.24 lect=314.9 gen=162.8 aguja=True
+03:24:27   lectura 80% del contexto  frio     prompt=78522 ttft=111.91 lect=702.1 gen=63.5 
+03:24:27   lectura 80% del contexto  caliente prompt=78522 ttft=0.12 lect=239.3 gen=68.9 
+03:24:27   lectura 80% del contexto  aguja    prompt=78569 ttft=0.27 lect=282.5 gen=82.5 aguja=True
+03:28:16   banco facil    6/6 media 15.2 s (99 s)
+03:28:16   banco dificil  6/6 media 21.7 s (130 s)
+03:28:45   agente: {'peticiones': 33, 'validas': 8, 'invalidas': 0, 'relecturas': 0, 'total_s': 29.1, 'ttft_mediana': 0.29, 'ttft_max': 1.25, 'gen_media': 119.6}
+03:28:45 ===== noche-96k-low
+03:29:01   listo en 9.3 s, contexto real 98304
+03:29:03   humo: BIEN
+03:31:34   lectura corto             frio     prompt=2970 ttft=4.0 lect=744.1 gen=71.7 
+03:31:34   lectura corto             caliente prompt=2970 ttft=0.12 lect=217.4 gen=81.3 
+03:31:34   lectura corto             aguja    prompt=3017 ttft=0.21 lect=348.7 gen=72.0 aguja=False
+03:31:34   lectura 80% del contexto  frio     prompt=78521 ttft=111.99 lect=701.6 gen=65.9 
+03:31:34   lectura 80% del contexto  caliente prompt=78521 ttft=0.14 lect=193.7 gen=71.4 
+03:31:34   lectura 80% del contexto  aguja    prompt=78568 ttft=0.28 lect=271.1 gen=87.3 aguja=True
+03:36:28   banco facil    6/6 media 15.3 s (102 s)
+03:36:28   banco dificil  6/6 media 31.8 s (192 s)
+03:37:49   agente: {'peticiones': 50, 'validas': 27, 'invalidas': 0, 'relecturas': 0, 'total_s': 80.7, 'ttft_mediana': 1.05, 'ttft_max': 1.65, 'gen_media': 103.2}
+03:37:49 ===== noche-96k-xhigh
+03:38:04   listo en 9.3 s, contexto real 98304
+03:38:07   humo: BIEN
+03:40:38   lectura corto             frio     prompt=2973 ttft=3.99 lect=745.7 gen=77.5 
+03:40:38   lectura corto             caliente prompt=2973 ttft=0.13 lect=233.2 gen=81.4 
+03:40:38   lectura corto             aguja    prompt=3020 ttft=0.21 lect=378.7 gen=91.7 aguja=True
+03:40:38   lectura 80% del contexto  frio     prompt=78523 ttft=111.81 lect=702.7 gen=79.1 
+03:40:38   lectura 80% del contexto  caliente prompt=78523 ttft=0.13 lect=224.1 gen=72.5 
+03:40:38   lectura 80% del contexto  aguja    prompt=78570 ttft=0.27 lect=283.4 gen=81.0 aguja=True
+03:50:06   banco facil    3/6 media 39.1 s (246 s)
+03:50:06   banco dificil  3/6 media 53.6 s (322 s)
+03:52:33   agente: {'peticiones': 54, 'validas': 32, 'invalidas': 0, 'relecturas': 0, 'total_s': 147.6, 'ttft_mediana': 1.21, 'ttft_max': 1.91, 'gen_media': 98.4}
+03:52:33 ===== noche-32k-off
+03:53:00   listo en 20.6 s, contexto real 32768
+03:53:02   humo: BIEN
+03:54:08   lectura corto             frio     prompt=2972 ttft=3.99 lect=745.4 gen=73.3 
+03:54:08   lectura corto             caliente prompt=2972 ttft=0.12 lect=240.0 gen=70.7 
+03:54:08   lectura corto             aguja    prompt=3019 ttft=0.23 lect=335.0 gen=139.4 aguja=True
+03:54:08   lectura 80% del contexto  frio     prompt=24154 ttft=33.14 lect=729.5 gen=66.5 
+03:54:08   lectura 80% del contexto  caliente prompt=24154 ttft=0.11 lect=251.6 gen=64.1 
+03:54:08   lectura 80% del contexto  aguja    prompt=24201 ttft=0.25 lect=298.1 gen=135.4 aguja=True
+03:58:07   banco facil    6/6 media 16.2 s (105 s)
+03:58:07   banco dificil  6/6 media 22.2 s (134 s)
+03:58:26   agente: {'peticiones': 25, 'validas': 0, 'invalidas': 0, 'relecturas': 0, 'total_s': 18.9, 'ttft_mediana': 0.28, 'ttft_max': 0.41, 'gen_media': 126.7}
+03:58:26 ===== noche-32k-low
+03:58:41   listo en 9.3 s, contexto real 32768
+03:58:44   humo: BIEN
+03:59:58   lectura corto             frio     prompt=2971 ttft=4.0 lect=743.4 gen=77.4 
+03:59:58   lectura corto             caliente prompt=2971 ttft=0.12 lect=227.1 gen=83.4 
+03:59:58   lectura corto             aguja    prompt=3018 ttft=0.21 lect=363.2 gen=85.2 aguja=True
+03:59:58   lectura 80% del contexto  frio     prompt=24153 ttft=33.14 lect=729.4 gen=71.0 
+03:59:58   lectura 80% del contexto  caliente prompt=24153 ttft=0.11 lect=232.2 gen=70.3 
+03:59:58   lectura 80% del contexto  aguja    prompt=24200 ttft=0.23 lect=314.4 gen=76.4 aguja=True
+04:04:37   banco facil    6/6 media 17.4 s (114 s)
+04:04:37   banco dificil  6/6 media 27.2 s (164 s)
+04:05:34   agente: {'peticiones': 41, 'validas': 17, 'invalidas': 0, 'relecturas': 0, 'total_s': 57.1, 'ttft_mediana': 0.5, 'ttft_max': 1.44, 'gen_media': 107.8}
+04:05:34 ===== noche-32k-xhigh
+04:05:49   listo en 9.3 s, contexto real 32768
+04:05:54   humo: BIEN
+04:07:11   lectura corto             frio     prompt=2972 ttft=4.0 lect=745.0 gen=77.6 
+04:07:11   lectura corto             caliente prompt=2972 ttft=0.13 lect=227.6 gen=92.2 
+04:07:11   lectura corto             aguja    prompt=3019 ttft=0.2 lect=375.5 gen=90.4 aguja=True
+04:07:11   lectura 80% del contexto  frio     prompt=24155 ttft=33.13 lect=729.7 gen=74.2 
+04:07:11   lectura 80% del contexto  caliente prompt=24155 ttft=0.11 lect=250.4 gen=80.2 
+04:07:11   lectura 80% del contexto  aguja    prompt=24202 ttft=0.21 lect=356.8 gen=85.0 aguja=False
+04:16:09   banco facil    5/6 media 42.4 s (264 s)
+04:16:09   banco dificil  2/6 media 45.4 s (273 s)
+04:17:38   agente: ERROR on3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 641, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+04:17:38 ===== fin: dejo el servidor a 128K y high
+04:18:04 TERMINADO en 4.01 h. Servidor final: {'ok': True, 'arranque_s': 20.5, 'intento': 1, 'contexto_real': 131072, 'ajuste': ['  Codex: contexto 32768 -> 131072, compacta a los 104000', '  Codex: catálogo publicado (bien). Cierra y abre Codex para verlo.', 'Las sesiones ya abiertas de pi, OpenCode y Freehand siguen con el valor anterior: abre una nueva.']}
