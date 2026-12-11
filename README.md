@@ -39,7 +39,9 @@ Si vas a pedirle a un agente que lo monte, dale `AGENTS.md`: tiene los pasos, la
 
 ![App de la barra de menús](docs/app.png)
 
-## Licencias de terceros
+## Licencia
 
-Este repositorio solo contiene scripts y documentación. Descarga software y pesos de otros, cada uno con su licencia:
+Los scripts y la documentación de este repositorio se publican con licencia [MIT](LICENSE).
+
+El instalador descarga software y pesos de otros, cada uno con su licencia:
 Splash (Apache 2.0), llama.cpp (MIT), Qwen4-35B-A3B y sus cuantizaciones de Ora, ISTA-DASLab y Unsloth (Apache 2.0).
