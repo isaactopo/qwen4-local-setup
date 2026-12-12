@@ -11,6 +11,7 @@
 | La respuesta se corta | Los clientes están configurados con 8.192 tokens de salida | Pedir que continúe |
 | Codex: `exceeds the available context size` | La entrada de codex-router ha perdido `searchTool: standalone` | Ver `clientes/README.md` |
 | El modelo no aparece en el selector de Codex | codex-router da de alta los modelos nuevos como ocultos | `./bin/control picker set llamacpp/qwen4 show`, con Codex cerrado |
+| Con codex-router instalado, en Codex no sale el último modelo de OpenAI | codex-router pide la lista de modelos con el `codex` que encuentra primero, y OpenAI la filtra por la versión del cliente: uno antiguo recibe la lista corta | Actualizar ese `codex` (`brew upgrade codex`) o indicar el de la app: `CODEX_BIN=/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex ./bin/refresh-catalog`, y reabrir Codex. Para que dure, añadir `CODEX_BIN` al entorno del servicio de codex-router |
 | Un hilo de Codex o una sesión de Freehand no responde | Guarda el modelo o la conexión con que se creó | Elegir de nuevo «Qwen4 (local)» en ese hilo, o abrir uno nuevo |
 | Splash se queda sin servir tras un rato sin uso | Libera el modelo a los 10 minutos de inactividad | Nada: lo recarga solo con la siguiente petición |
 

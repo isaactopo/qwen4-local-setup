@@ -142,8 +142,12 @@ if um.exists() and not a.sin_codex:
             e["contextWindow"] = N; e["autoCompact"] = compacta
             guardar(um, json.dumps(d, indent=2, ensure_ascii=False) + "\n")
             if not a.comprobar:
+                # codex-router pide a OpenAI la lista de modelos con el Codex que encuentra, y OpenAI la filtra por
+                # versión: se le indica el de la app de ChatGPT, que se actualiza sola, para no perder los modelos nuevos.
+                app = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+                entorno = dict(os.environ, CODEX_BIN=app) if os.path.exists(app) else None
                 r = subprocess.run(["./bin/model-router", "codex", "providers", "generic", "edit", PROV, "--name", NOMBRE_CODEX],
-                                   cwd=H / ".local/share/codex-router", capture_output=True, text=True, timeout=300)
+                                   cwd=H / ".local/share/codex-router", capture_output=True, text=True, timeout=300, env=entorno)
                 cambios.append("Codex: catálogo publicado (%s). Cierra y abre Codex para verlo." % ("bien" if r.returncode == 0 else "FALLO: " + (r.stderr or r.stdout)[-200:]))
 
 for c in cambios:
