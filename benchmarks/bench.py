@@ -9,6 +9,8 @@ import argparse, base64, glob, json, os, re, struct, subprocess, sys, time, urll
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tareas, corpus
 
+STEP_CAP = int(os.environ.get("BENCH_STEP_CAP", "16384"))  # tope de tokens por paso; el canónico es 16384 (con 4096, xhigh se trunca)
+
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 DOCS = corpus.archivos()
 
@@ -155,7 +157,7 @@ def solo_tareas(a, sistema):
     for vuelta in range(a.tareas):
         for t in lista:
             print("Tarea %s, intento %d de %d…" % (t["id"], vuelta + 1, a.tareas), flush=True)
-            res = tareas.resolver(t, lambda mensajes, herr: pedir(a.puerto, a.modelo, mensajes, 4096, herr), sistema, HERRAMIENTAS)
+            res = tareas.resolver(t, lambda mensajes, herr: pedir(a.puerto, a.modelo, mensajes, STEP_CAP, herr), sistema, HERRAMIENTAS)
             print("   resuelta=%s pasos=%s segundos=%s fin=%s" % (res.get("resuelta"), res["pasos"], res["segundos"], res["fin"]), flush=True)
             r["tareas"].append(res)
             guardar()
@@ -253,7 +255,7 @@ def main():
     for vuelta in range(a.tareas):
         for t in tareas.TAREAS:
             print("Tarea %s, intento %d de %d…" % (t["id"], vuelta + 1, a.tareas), flush=True)
-            res = tareas.resolver(t, lambda mensajes, herr: pedir(a.puerto, a.modelo, mensajes, 4096, herr), sistema, HERRAMIENTAS)
+            res = tareas.resolver(t, lambda mensajes, herr: pedir(a.puerto, a.modelo, mensajes, STEP_CAP, herr), sistema, HERRAMIENTAS)
             print("   resuelta=%s pasos=%s segundos=%s fin=%s" % (res.get("resuelta"), res["pasos"], res["segundos"], res["fin"]), flush=True)
             r["tareas"].append(res)
             guardar()

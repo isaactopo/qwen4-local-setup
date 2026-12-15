@@ -2,6 +2,28 @@
 
 Lo que produjo las tablas de `docs/benchmark-nocturno.md`: el harness y los datos brutos.
 
+## Batería canónica (la de siempre)
+
+Para comparar versiones de Splash u otros cambios, usa siempre esta batería, no scripts sueltos:
+
+```sh
+# Splash 1.8.2 en su carpeta, etiqueta 1.8.2, 64K, esfuerzo high (por defecto):
+bash benchmarks/pasar.sh ~/models/splash/splash-1.8.2-arm64-macos26 1.8.2
+# Con otro esfuerzo o contexto, pásalos como 3.º y 4.º argumento. RAPIDO=1 solo prueba que arranca.
+python3 benchmarks/comparar.py benchmarks/resultados/bateria-1.8.1-*.json benchmarks/resultados/bateria-1.8.2-*.json
+```
+
+- `pasar.sh` arranca la versión indicada en el puerto 8094 con los ajustes de siempre (16 GB, KV nvfp4, DFlash2,
+  caché de prefijos vacía en un directorio temporal),se niega si hay un servidor en el 8091, pasa la batería y para
+  el servidor. Si el arranque falla por memoria, cierra los procesos de medios de macOS y reintenta una vez.
+- `bateria.py` hace siempre lo mismo, en este orden: lectura en frío de ~3.400 y ~40.000 tokens, 60 respuestas
+  cortas con tope de 600 tokens, el banco de 12 tareas sin truncar cada paso a 4.096 (tope canónico: 16.384,
+  `BENCH_STEP_CAP`), la sesión de agente de 25 turnos, una imagen generada con dos colores y muestreo de
+  GPU/swap durante todo el proceso. Guarda un JSON con la versión, el contexto y el esfuerzo usados (`suite`:
+  `qwen4-bateria-1`), para que dos resultados sean comparables.
+- El resultado de una validación rápida contra Splash 1.8.0 quedó fuera del repositorio (`resultados/` está en el
+  .gitignore): lectura 742 tok/s, generación 121 tok/s de mediana, visión correcta.
+
 ## Archivos
 
 | Archivo | Qué hace |
