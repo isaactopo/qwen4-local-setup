@@ -1,9 +1,13 @@
 # Medidas
 
+El [perfil actual de Splash 1.8.2](splash-m4.md) se probó el 18 de diciembre de 2026 con 15 GiB y 96K.
+
+## Resultados históricos
+
 MacBook Pro M4 Pro, 24 GB, macOS 27.2. Hechas entre el 7 y el 10 de diciembre de 2026, casi todas con solo Finder y
 un editor abiertos. **Son pocas pasadas** (una o dos por prueba): sirven para comparar, no como cifras exactas.
 
-## Ora 3.5bpw con Splash 1.8.0 (el setup de este repositorio)
+## Ora 3.5bpw con Splash 1.8.0 (perfil anterior)
 
 Límite de 16 GB, KV de 4 bits, caché persistente, visión cargada.
 

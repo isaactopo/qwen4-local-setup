@@ -18,7 +18,7 @@ import corpus as corpus_mod
 
 a = argparse.ArgumentParser()
 a.add_argument("--puerto", type=int, default=8094); a.add_argument("--modelo", default="prueba")
-a.add_argument("--version-label", default="?"); a.add_argument("--ctx", type=int, default=65536)
+a.add_argument("--version-label", default="?"); a.add_argument("--ctx", type=int, default=98304)
 a.add_argument("--esfuerzo", default="high"); a.add_argument("--salida", required=True)
 a.add_argument("--rapido", action="store_true"); a.add_argument("--sin-banco", action="store_true"); a.add_argument("--sin-agente", action="store_true")
 a = a.parse_args(); P = a.puerto
@@ -84,6 +84,12 @@ def png_dos_colores(lado=256):
 RES = {"suite": "qwen4-bateria-1", "fecha": time.strftime("%Y-%m-%d %H:%M:%S"), "splash_version": a.version_label, "ctx": a.ctx, "esfuerzo": a.esfuerzo, "puerto": P, "modelo": a.modelo, "memoria_antes": mem()}
 def guardar(): json.dump(RES, open(a.salida, "w"), indent=1, ensure_ascii=False)
 
+with urllib.request.urlopen("http://127.0.0.1:%d/status" % P, timeout=10) as respuesta:
+    estado = json.load(respuesta)
+presupuesto = estado.get("memory_plan", {}).get("budget", {})
+RES["metal_bytes"] = presupuesto.get("configured_memory_limit_bytes")
+RES["concurrencia"] = presupuesto.get("concurrent_requests")
+RES["inactividad_s"] = estado.get("weights", {}).get("idle_release_seconds")
 mu = Muestreador(); mu.start()
 txt = corpus_mod.texto()
 while len(txt) < 200000: txt += txt  # el corpus puede ser corto; se repite para poder llenar 40.000 tokens

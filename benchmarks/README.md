@@ -2,20 +2,25 @@
 
 Lo que produjo las tablas de `docs/benchmark-nocturno.md`: el harness y los datos brutos.
 
-## Batería canónica (la de siempre)
+La [comparativa de memoria del 18 de diciembre](../docs/splash-m4.md) usa un protocolo corto propio.
+En [perfiles.json](datos/2026-12-18/perfiles.json), `182-15-2` indica Splash 1.8.2, 15 GiB y dos solicitudes
+simultáneas permitidas. Las memorias están en GiB y los tiempos en segundos. Se han omitido los textos de salida.
+
+## Batería canónica
 
 Para comparar versiones de Splash u otros cambios, usa siempre esta batería, no scripts sueltos:
 
 ```sh
-# Splash 1.8.2 en su carpeta, etiqueta 1.8.2, 64K, esfuerzo high (por defecto):
+# Splash 1.8.2 en su carpeta, etiqueta 1.8.2, 96K, esfuerzo high (por defecto):
 bash benchmarks/pasar.sh ~/models/splash/splash-1.8.2-arm64-macos26 1.8.2
-# Con otro esfuerzo o contexto, pásalos como 3.º y 4.º argumento. RAPIDO=1 solo prueba que arranca.
+# Con otro contexto o esfuerzo, pásalos como 3.º y 4.º argumento. RAPIDO=1 comprueba lectura, tres generaciones y visión.
 python3 benchmarks/comparar.py benchmarks/resultados/bateria-1.8.1-*.json benchmarks/resultados/bateria-1.8.2-*.json
 ```
 
-- `pasar.sh` arranca la versión indicada en el puerto 8094 con los ajustes de siempre (16 GB, KV nvfp4, DFlash2,
-  caché de prefijos vacía en un directorio temporal),se niega si hay un servidor en el 8091, pasa la batería y para
-  el servidor. Si el arranque falla por memoria, cierra los procesos de medios de macOS y reintenta una vez.
+- `pasar.sh` arranca la versión indicada en el puerto 8094 con el perfil actual (15 GiB, dos solicitudes, descarga tras 5 min, KV nvfp4, DFlash2,
+  caché de prefijos vacía en un directorio temporal). Comprueba los puertos 8091 y 8094 y solo detiene su propio servidor.
+  Para reproducir los límites anteriores, usa `MEM=16G CONCURRENCIA=4 INACTIVIDAD=10m` antes de la orden y
+  añade `65536 high` al final. Para comparar versiones, usa los mismos parámetros y el mismo corpus en ambas.
 - `bateria.py` hace siempre lo mismo, en este orden: lectura en frío de ~3.400 y ~40.000 tokens, 60 respuestas
   cortas con tope de 600 tokens, el banco de 12 tareas sin truncar cada paso a 4.096 (tope canónico: 16.384,
   `BENCH_STEP_CAP`), la sesión de agente de 25 turnos, una imagen generada con dos colores y muestreo de

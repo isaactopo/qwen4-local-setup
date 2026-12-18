@@ -1,12 +1,13 @@
 #!/bin/bash
-# Splash 1.8.0 con Qwen4-35B-A3B. Desde el 10 de diciembre de 2026 (noche) sirve por defecto Ora 3.5bpw;
+# Splash 1.8.2 con Qwen4-35B-A3B. Desde el 10 de diciembre de 2026 (noche) sirve por defecto Ora 3.5bpw;
 # MODELO=ista sirve el IQ3_XXS de ISTA, el anterior, con los mismos ajustes (ver ~/models/CONFIG-ISTA.md).
 # Desde el 10 de diciembre de 2026 escucha en el mismo puerto (8091) y con el mismo nombre de modelo (qwen4) que
 # llama.cpp (~/models/servir-qwen4.sh): los clientes tienen una sola entrada y solo puede haber un motor en marcha.
 #   bash ~/models/splash/servir-splash.sh          arranca en primer plano (Ctrl+C para parar)
 #   bash ~/models/splash/servir-splash.sh parar    para el servidor del puerto
-# Variables: MODELO (ora, o ista), PUERTO (8091; otro puerto, por ejemplo 8092, sirve para medir sin tocar los clientes), MEM (16G), CTX (64K; también 128K), KV (nvfp4), VISION=0,
+# Variables: MODELO (ora, o ista), PUERTO (8091; otro puerto, por ejemplo 8092, sirve para medir sin tocar los clientes), MEM (15G), CTX (98304; también 128K), KV (nvfp4), VISION=0,
 #   ESFUERZO (high, low, xhigh, o off = no razona nunca), SINCRONIZAR=0 (no ajustar el contexto de los clientes).
+#   CONCURRENCIA (2), INACTIVIDAD (5m), EN_LINEA=1 para permitir consultar el Hub al arrancar.
 # Lo demás se pasa a splash serve.
 set -euo pipefail
 R="$HOME/models/splash"
@@ -29,10 +30,13 @@ args=(serve --model "$ID"
   --model-dir "$F"
   # Responde como «qwen4», igual que llama.cpp; «qwen4-splash» se acepta por las sesiones del 9 y 10 de diciembre.
   --served-model-name qwen4 --served-model-name qwen4-splash --announce-served-name --port "$PUERTO"
-  --max-memory "${MEM:-16G}" --max-context "${CTX:-64K}" --kv-format "${KV:-nvfp4}"
+  --max-memory "${MEM:-15G}" --max-context "${CTX:-98304}" --kv-format "${KV:-nvfp4}"
+  --max-concurrent-requests "${CONCURRENCIA:-2}" --idle-release "${INACTIVIDAD:-5m}"
   --persistent-cache --cache-dir "$R/prefix-cache"
   # El mismo muestreo que llama.cpp para las peticiones que no lo indican (Splash usaría temperatura 1,0).
   --sampling-default temperature=0.6 --sampling-default top_p=0.95 --sampling-default top_k=20)
+# Ora y el borrador DFlash2 ya están instalados en este Mac.
+if [ "${MODELO:-ora}" = ora ] && [ "${EN_LINEA:-0}" != 1 ]; then args+=(--offline); fi
 # off: el servidor fuerza «sin razonar» en todas las peticiones; los demás valores son solo el nivel por defecto.
 if [ "${ESFUERZO:-high}" = "off" ]; then args+=(--reasoning-effort none); else args+=(--default-reasoning-effort "${ESFUERZO:-high}"); fi
 # El proyector de visión es el mismo archivo para los dos modelos (el BF16 publicado por ISTA), pero cada uno usa la
@@ -40,10 +44,13 @@ if [ "${ESFUERZO:-high}" = "off" ]; then args+=(--reasoning-effort none); else a
 if [ "${VISION:-1}" = "1" ]; then args+=(--mmproj "$D/mmproj-Qwen4-35B-A3B-BF16.gguf"); fi
 # Cuando el servidor responda, ajusta el contexto de los clientes al real.
 if [ "$PUERTO" = "8091" ] && [ "${SINCRONIZAR:-1}" = "1" ]; then
+  servidor=$$
   ( for _ in $(seq 1 300); do
-      [ "$(curl -s -o /dev/null -w '%{http_code}' -m 2 "http://127.0.0.1:$PUERTO/ready" || true)" = "200" ] && break
+      kill -0 "$servidor" 2>/dev/null || exit 0
+      [ "$(curl -s -o /dev/null -w '%{http_code}' -m 2 "http://127.0.0.1:$PUERTO/ready" || true)" = "200" ] && { listo=1; break; }
       sleep 1
     done
+    [ "${listo:-0}" = 1 ] || exit 0
     { echo "== $(date '+%Y-%m-%d %H:%M:%S') splash"; /usr/bin/python3 -I "$HOME/models/ajustar-contexto.py"; } >> "$HOME/models/ajustar-contexto.log" 2>&1
   ) </dev/null >/dev/null 2>&1 &
 fi

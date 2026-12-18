@@ -7,7 +7,7 @@
     "provider": "llamacpp",
     "listed": true,
     "displayName": "Qwen4 (local)",
-    "description": "Qwen4-35B-A3B IQ3_XXS en este Mac, con Splash o llama.cpp. Arrancalo antes desde la app Qwen4 de la barra de menus.",
+    "description": "Qwen4-35B-A3B Ora 3.5bpw en este Mac, con Splash o llama.cpp. Arráncalo antes desde la app Qwen4 de la barra de menús.",
     "priority": 100,
     "defaultEffort": "high",
     "reasoningLevels": [
@@ -24,8 +24,8 @@
         "description": "Extended reasoning"
       }
     ],
-    "contextWindow": 131072,
-    "autoCompact": 104000,
+    "contextWindow": 98304,
+    "autoCompact": 78000,
     "inputModalities": [
       "text",
       "image"

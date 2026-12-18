@@ -16,6 +16,9 @@ def fmt(x, suf=""): return ("–" if x is None else "%s%s" % (x, suf))
 L0, L1 = lec(a, 0), lec(b, 0); L0b, L1b = lec(a, 1), lec(b, 1)
 filas = [
     ("Splash", a.get("splash_version"), b.get("splash_version")),
+    ("Metal (GiB)", *[fmt(r["metal_bytes"] / 2**30 if r.get("metal_bytes") else None) for r in (a, b)]),
+    ("Concurrencia", fmt(a.get("concurrencia")), fmt(b.get("concurrencia"))),
+    ("Inactividad (s)", fmt(a.get("inactividad_s")), fmt(b.get("inactividad_s"))),
     ("Contexto / esfuerzo", "%s / %s" % (a.get("ctx"), a.get("esfuerzo")), "%s / %s" % (b.get("ctx"), b.get("esfuerzo"))),
     ("Lectura corta: tok/s", fmt(L0.get("lectura_tok_s")), fmt(L1.get("lectura_tok_s"))),
     ("Lectura corta: 1.er token (s)", fmt(L0.get("ttft_s")), fmt(L1.get("ttft_s"))),

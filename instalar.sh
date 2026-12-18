@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala el setup de Qwen4-35B-A3B Ora 3.5bpw con Splash 1.8.0 en ~/models. No usa sudo y no borra nada.
+# Instala el setup de Qwen4-35B-A3B Ora 3.5bpw con Splash 1.8.2 en ~/models. No usa sudo y no borra nada.
 #   bash instalar.sh                 comprueba requisitos, baja Splash, el borrador y los pesos, y copia los scripts
 #   bash instalar.sh --solo-comprobar   solo dice si el equipo cumple los requisitos
 #   bash instalar.sh --con-llama     además compila llama.cpp b13045 (el respaldo); necesita cmake y ninja
@@ -41,10 +41,10 @@ copiar() {   # no pisa un archivo distinto sin guardar antes una copia
 set -e
 mkdir -p "$M/splash/descarga" "$M/splash/hf" "$M/splash/data" "$M/splash/prefix-cache" "$M/gguf" "$M/bin" "$M/src" "$M/resultados"
 
-echo "== Splash 1.8.0 (115 MB)"
-T="$M/splash/descarga/splash-1.8.0-arm64-macos26.tar.gz"
-bajar "https://github.com/incoai/splash/releases/download/1.8.0/splash-1.8.0-arm64-macos26.tar.gz" "$T" b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a
-[ -d "$M/splash/splash-1.8.0-arm64-macos26" ] || tar -xzf "$T" -C "$M/splash"
+echo "== Splash 1.8.2 (136 MiB)"
+T="$M/splash/descarga/splash-1.8.2-arm64-macos26.tar.gz"
+bajar "https://github.com/incoai/splash/releases/download/1.8.2/splash-1.8.2-arm64-macos26.tar.gz" "$T" 8c4c9fa83cec4aebeaea3a4e2a2d393b8c47b720511ccd51a563008aac50ecbd
+[ -d "$M/splash/splash-1.8.2-arm64-macos26" ] || tar -xzf "$T" -C "$M/splash"
 
 echo "== Scripts"
 copiar "$AQUI/scripts/splash" "$M/splash/splash"; copiar "$AQUI/scripts/servir-splash.sh" "$M/splash/servir-splash.sh"
@@ -57,7 +57,7 @@ echo "== Borrador DFlash2 de Splash (754 MB)"
 # Revisión fija, como los pesos. Splash busca el borrador en la caché de Hugging Face por la revisión que registra
 # refs/main, así que se escribe a mano: sin esa referencia no lo encuentra.
 REV_BORRADOR=c5a9152602aa9af9165e518f1df3aa09688217fe
-HF_HUB_CACHE="$M/splash/hf" HF_HUB_DISABLE_TELEMETRY=1 "$M/splash/splash-1.8.0-arm64-macos26/python/bin/python3" -s -c "
+HF_HUB_CACHE="$M/splash/hf" HF_HUB_DISABLE_TELEMETRY=1 "$M/splash/splash-1.8.2-arm64-macos26/python/bin/python3" -s -c "
 from huggingface_hub import snapshot_download
 print(' ', snapshot_download('incoai/Qwen4-35B-A3B-DFlash2', revision='$REV_BORRADOR', allow_patterns=['config.json', 'model.safetensors', 'LICENSE', 'README.md']))"
 BORRADOR="$M/splash/hf/models--incoai--Qwen4-35B-A3B-DFlash2"

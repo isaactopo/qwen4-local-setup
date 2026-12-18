@@ -216,8 +216,9 @@ final class Servidor: ObservableObject {
         guardar = simulada == nil
         let u = UserDefaults.standard
         modeloElegido = u.string(forKey: "modelo") ?? "ora"
-        motorElegido = u.string(forKey: "motor") ?? "splash"
-        ctxElegido = u.string(forKey: "ctx") ?? "65536"
+        let motorInicial = u.string(forKey: "motor") ?? "splash"
+        motorElegido = motorInicial
+        ctxElegido = u.string(forKey: "ctx") ?? (motorInicial == "splash" ? "98304" : "65536")
         esfuerzoElegido = u.string(forKey: "esfuerzo") ?? "high"
         visionElegida = u.object(forKey: "vision") as? Bool ?? true
         specElegida = u.object(forKey: "spec") as? Bool ?? true
@@ -597,9 +598,10 @@ struct Panel: View {
     var notaContexto: String {
         guard s.motor == .splash else { return CONTEXTOS.first { $0.valor == s.ctxElegido }?.nota ?? "" }
         switch s.ctxElegido {
-        case "65536": return "The size benchmarked on 9 Dec"
-        case "131072": return "Same memory as 64K; starts fine, not benchmarked"
-        default: return "Not tested with Splash"
+        case "98304": return "Recommended for Splash on a 24 GB M4 Pro"
+        case "65536": return "64K context for shorter sessions"
+        case "131072": return "128K context for longer sessions"
+        default: return "32K can be tight for coding agents"
         }
     }
 
@@ -635,7 +637,7 @@ struct Panel: View {
             }
 
             if l.estado == .parado && l.memoria < 70 {
-                Aviso(icono: "exclamationmark.triangle.fill", texto: "Qwen4 needs about 70% of memory free. Close some apps or use “Free up & start”.", color: Tema.ambar)
+                Aviso(icono: "exclamationmark.triangle.fill", texto: s.motor == .splash ? "Memory is low. Try MEM=13G from Terminal." : "Memory is low. Close some apps before starting.", color: Tema.ambar)
             }
 
             // Opciones
@@ -754,7 +756,7 @@ struct Qwen4App: App {
         if let i = args.firstIndex(of: "--accion"), args.count > i + 1 {
             // Tercer argumento opcional: llamacpp (por defecto) o splash.
             let m = Motor(rawValue: args.count > i + 3 ? args[i + 3] : (args.count > i + 2 && args[i + 1] == "parar" ? args[i + 2] : "llamacpp")) ?? .llamacpp
-            let orden = args[i + 1] == "parar" ? ordenParar(m) : ordenArrancar(args.count > i + 2 ? args[i + 2] : "CTX=65536 ESFUERZO=high", m)
+            let orden = args[i + 1] == "parar" ? ordenParar(m) : ordenArrancar(args.count > i + 2 ? args[i + 2] : "CTX=\(m == .splash ? 98304 : 65536) ESFUERZO=high", m)
             let sem = DispatchSemaphore(value: 0)
             Task.detached {
                 let t0 = Date()
