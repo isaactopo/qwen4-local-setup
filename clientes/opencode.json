@@ -23,7 +23,7 @@
             ]
           },
           "limit": {
-            "context": 98304,
+            "context": 262144,
             "output": 8192
           },
           "compatibility": {

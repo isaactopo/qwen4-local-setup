@@ -1,0 +1,452 @@
+{
+ "suite": "qwen4-bateria-1",
+ "fecha": "2026-12-18 23:23:19",
+ "splash_version": "1.8.2",
+ "ctx": 98304,
+ "esfuerzo": "high",
+ "puerto": 8094,
+ "modelo": "prueba",
+ "memoria_antes": {
+  "gpu_gb": 14.52,
+  "libre_pct": 14,
+  "swap_gb": 2.0
+ },
+ "metal_bytes": 16106127360,
+ "concurrencia": 2,
+ "inactividad_s": 300,
+ "lectura": [
+  {
+   "prompt": 4359,
+   "en_cache": 0,
+   "ttft_s": 5.89,
+   "total_s": 9.88,
+   "lectura_tok_s": 741.4,
+   "gen_tok_s": 64.0,
+   "generados": 256,
+   "razona_tokens": 256,
+   "fin": "length",
+   "objetivo": 3400
+  },
+  {
+   "prompt": 43704,
+   "en_cache": 0,
+   "ttft_s": 61.5,
+   "total_s": 65.24,
+   "lectura_tok_s": 711.1,
+   "gen_tok_s": 68.2,
+   "generados": 256,
+   "razona_tokens": 163,
+   "fin": "length",
+   "objetivo": 40000
+  }
+ ],
+ "generacion": {
+  "n": 60,
+  "tope": 600,
+  "mediana": 107.7,
+  "min": 70.0,
+  "max": 125.4,
+  "tokens_mediana": 380.5,
+  "tokens_min": 164,
+  "tokens_max": 600,
+  "razona_mediana": 270.0,
+  "fines": {
+   "length": 4,
+   "stop": 56
+  },
+  "detalle": [
+   {
+    "gen": 104.8,
+    "tok": 340,
+    "raz": 231,
+    "fin": "stop"
+   },
+   {
+    "gen": 103.4,
+    "tok": 341,
+    "raz": 230,
+    "fin": "stop"
+   },
+   {
+    "gen": 89.4,
+    "tok": 289,
+    "raz": 238,
+    "fin": "stop"
+   },
+   {
+    "gen": 90.1,
+    "tok": 343,
+    "raz": 244,
+    "fin": "stop"
+   },
+   {
+    "gen": 103.7,
+    "tok": 586,
+    "raz": 412,
+    "fin": "stop"
+   },
+   {
+    "gen": 109.1,
+    "tok": 338,
+    "raz": 247,
+    "fin": "stop"
+   },
+   {
+    "gen": 98.5,
+    "tok": 490,
+    "raz": 369,
+    "fin": "stop"
+   },
+   {
+    "gen": 112.7,
+    "tok": 348,
+    "raz": 246,
+    "fin": "stop"
+   },
+   {
+    "gen": 97.9,
+    "tok": 498,
+    "raz": 396,
+    "fin": "stop"
+   },
+   {
+    "gen": 95.5,
+    "tok": 301,
+    "raz": 210,
+    "fin": "stop"
+   },
+   {
+    "gen": 111.0,
+    "tok": 359,
+    "raz": 238,
+    "fin": "stop"
+   },
+   {
+    "gen": 107.9,
+    "tok": 447,
+    "raz": 347,
+    "fin": "stop"
+   },
+   {
+    "gen": 113.0,
+    "tok": 350,
+    "raz": 247,
+    "fin": "stop"
+   },
+   {
+    "gen": 108.2,
+    "tok": 246,
+    "raz": 140,
+    "fin": "stop"
+   },
+   {
+    "gen": 116.0,
+    "tok": 407,
+    "raz": 286,
+    "fin": "stop"
+   },
+   {
+    "gen": 109.4,
+    "tok": 390,
+    "raz": 299,
+    "fin": "stop"
+   },
+   {
+    "gen": 103.8,
+    "tok": 527,
+    "raz": 418,
+    "fin": "stop"
+   },
+   {
+    "gen": 123.6,
+    "tok": 349,
+    "raz": 246,
+    "fin": "stop"
+   },
+   {
+    "gen": 115.5,
+    "tok": 380,
+    "raz": 272,
+    "fin": "stop"
+   },
+   {
+    "gen": 115.2,
+    "tok": 377,
+    "raz": 274,
+    "fin": "stop"
+   },
+   {
+    "gen": 75.5,
+    "tok": 526,
+    "raz": 390,
+    "fin": "stop"
+   },
+   {
+    "gen": 77.8,
+    "tok": 546,
+    "raz": 432,
+    "fin": "stop"
+   },
+   {
+    "gen": 107.4,
+    "tok": 440,
+    "raz": 325,
+    "fin": "stop"
+   },
+   {
+    "gen": 110.2,
+    "tok": 423,
+    "raz": 295,
+    "fin": "stop"
+   },
+   {
+    "gen": 93.3,
+    "tok": 600,
+    "raz": 535,
+    "fin": "length"
+   },
+   {
+    "gen": 106.5,
+    "tok": 243,
+    "raz": 120,
+    "fin": "stop"
+   },
+   {
+    "gen": 99.6,
+    "tok": 525,
+    "raz": 416,
+    "fin": "stop"
+   },
+   {
+    "gen": 115.8,
+    "tok": 379,
+    "raz": 276,
+    "fin": "stop"
+   },
+   {
+    "gen": 95.7,
+    "tok": 261,
+    "raz": 158,
+    "fin": "stop"
+   },
+   {
+    "gen": 125.4,
+    "tok": 164,
+    "raz": 61,
+    "fin": "stop"
+   },
+   {
+    "gen": 104.7,
+    "tok": 600,
+    "raz": 500,
+    "fin": "length"
+   },
+   {
+    "gen": 109.4,
+    "tok": 212,
+    "raz": 106,
+    "fin": "stop"
+   },
+   {
+    "gen": 111.7,
+    "tok": 221,
+    "raz": 118,
+    "fin": "stop"
+   },
+   {
+    "gen": 116.6,
+    "tok": 414,
+    "raz": 293,
+    "fin": "stop"
+   },
+   {
+    "gen": 107.3,
+    "tok": 431,
+    "raz": 328,
+    "fin": "stop"
+   },
+   {
+    "gen": 99.9,
+    "tok": 600,
+    "raz": 558,
+    "fin": "length"
+   },
+   {
+    "gen": 108.1,
+    "tok": 498,
+    "raz": 382,
+    "fin": "stop"
+   },
+   {
+    "gen": 120.2,
+    "tok": 349,
+    "raz": 246,
+    "fin": "stop"
+   },
+   {
+    "gen": 109.8,
+    "tok": 236,
+    "raz": 133,
+    "fin": "stop"
+   },
+   {
+    "gen": 109.7,
+    "tok": 348,
+    "raz": 240,
+    "fin": "stop"
+   },
+   {
+    "gen": 118.1,
+    "tok": 398,
+    "raz": 270,
+    "fin": "stop"
+   },
+   {
+    "gen": 105.6,
+    "tok": 600,
+    "raz": 497,
+    "fin": "length"
+   },
+   {
+    "gen": 109.9,
+    "tok": 388,
+    "raz": 262,
+    "fin": "stop"
+   },
+   {
+    "gen": 114.6,
+    "tok": 381,
+    "raz": 260,
+    "fin": "stop"
+   },
+   {
+    "gen": 99.3,
+    "tok": 498,
+    "raz": 395,
+    "fin": "stop"
+   },
+   {
+    "gen": 105.4,
+    "tok": 381,
+    "raz": 260,
+    "fin": "stop"
+   },
+   {
+    "gen": 104.2,
+    "tok": 447,
+    "raz": 319,
+    "fin": "stop"
+   },
+   {
+    "gen": 118.6,
+    "tok": 308,
+    "raz": 205,
+    "fin": "stop"
+   },
+   {
+    "gen": 70.0,
+    "tok": 405,
+    "raz": 302,
+    "fin": "stop"
+   },
+   {
+    "gen": 77.2,
+    "tok": 379,
+    "raz": 270,
+    "fin": "stop"
+   },
+   {
+    "gen": 91.1,
+    "tok": 415,
+    "raz": 324,
+    "fin": "stop"
+   },
+   {
+    "gen": 94.6,
+    "tok": 344,
+    "raz": 228,
+    "fin": "stop"
+   },
+   {
+    "gen": 98.8,
+    "tok": 307,
+    "raz": 204,
+    "fin": "stop"
+   },
+   {
+    "gen": 104.0,
+    "tok": 253,
+    "raz": 133,
+    "fin": "stop"
+   },
+   {
+    "gen": 110.0,
+    "tok": 508,
+    "raz": 373,
+    "fin": "stop"
+   },
+   {
+    "gen": 109.9,
+    "tok": 374,
+    "raz": 271,
+    "fin": "stop"
+   },
+   {
+    "gen": 108.5,
+    "tok": 365,
+    "raz": 262,
+    "fin": "stop"
+   },
+   {
+    "gen": 105.5,
+    "tok": 500,
+    "raz": 392,
+    "fin": "stop"
+   },
+   {
+    "gen": 117.3,
+    "tok": 384,
+    "raz": 256,
+    "fin": "stop"
+   },
+   {
+    "gen": 118.4,
+    "tok": 361,
+    "raz": 258,
+    "fin": "stop"
+   }
+  ]
+ },
+ "agente": {
+  "peticiones": 51,
+  "validas": 27,
+  "invalidas": 0,
+  "ttft_primera": 24.2,
+  "ttft_mediana": 0.96,
+  "ttft_p90": 1.59,
+  "ttft_max": 1.77,
+  "prompt_final": 39812,
+  "gen_media": 89.3,
+  "total_s": 107.9,
+  "tokens_generados": 3216,
+  "relecturas": 0
+ },
+ "vision": {
+  "correcta": true,
+  "ttft_s": 0.87,
+  "total_s": 2.37,
+  "respuesta": "la mitad izquierda de la imagen es roja y la mitad derecha es azul."
+ },
+ "memoria_max": {
+  "gpu_gb": 14.87,
+  "libre_min_pct": 14,
+  "swap_max_gb": 2.0
+ },
+ "memoria_despues": {
+  "gpu_gb": 14.15,
+  "libre_pct": 17,
+  "swap_gb": 1.2
+ },
+ "expertos_en_memoria": 6222,
+ "perfil": "uso diario, repetición"
+}

@@ -8,7 +8,7 @@
       "api_base": "http://127.0.0.1:8091/v1",
       "auth": "none",
       "api_key_env": "FREEHAND_CONNECTION_<ID>_API_KEY",
-      "context_window": 98304,
+      "context_window": 262144,
       "max_output_tokens": 8192
     },
     "models": [
@@ -17,7 +17,7 @@
   },
   "models.json: models.qwen4": {
     "display_name": "Qwen4 (local)",
-    "context_window": 98304,
+    "context_window": 262144,
     "input_modalities": [
       "text",
       "image"

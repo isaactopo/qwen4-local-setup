@@ -19,15 +19,18 @@ enum Motor: String, CaseIterable {
         self == .splash ? RAIZ + "/splash/servir-splash.sh" : (modelo == "ista" ? RAIZ + "/servir-qwen4.sh" : RAIZ + "/servir-qwen4-ora.sh")
     }
 }
-let MODELOS = [Opcion(valor: "ora", nombre: "Ora 3.5bpw", nota: "The current model: a bit faster, smaller on disk"),
+let MODELOS = [Opcion(valor: "ora", nombre: "Ora 3.5bpw", nota: "The daily model"),
                Opcion(valor: "ista", nombre: "ISTA IQ3_XXS", nota: "The previous model, same settings")]
-func nombreModelo(_ m: String?) -> String { m == "ista" ? "ISTA IQ3_XXS" : "Ora 3.5bpw" }
+func nombreModelo(_ m: String?) -> String { m == "ora26" ? "Ora 2.6bpw" : (m == "ista" ? "ISTA IQ3_XXS" : "Ora 3.5bpw") }
 // ISTA se retiró el 10 de diciembre de 2026: su opción solo aparece si el troncal vuelve a estar en su carpeta
 // (ver ~/models/CONFIG-ISTA.md).
 func istaInstalado() -> Bool {
     FileManager.default.fileExists(atPath: RAIZ + "/gguf/Qwen4-35B-A3B-ISTA-GSQ-RCO/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf")
 }
-func modelosDisponibles() -> [Opcion] { MODELOS.filter { $0.valor != "ista" || istaInstalado() } }
+func ora26Instalado() -> Bool {
+    FileManager.default.fileExists(atPath: RAIZ + "/gguf/Qwen4-35B-A3B-Ora-26bpw/Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf")
+}
+func modelosDisponibles() -> [Opcion] { MODELOS.filter { ($0.valor != "ista" || istaInstalado()) && ($0.valor != "ora26" || ora26Instalado()) } }
 let MOTORES = [Opcion(valor: "llamacpp", nombre: "llama.cpp", nota: "The fallback engine. Same port and model name as Splash"),
                Opcion(valor: "splash", nombre: "Splash", nota: "The daily engine: faster. Clients see the same model")]
 
@@ -37,7 +40,9 @@ struct Opcion: Hashable { let valor: String; let nombre: String; let nota: Strin
 let CONTEXTOS = [Opcion(valor: "32768", nombre: "32K", nota: "Not tested with this model"),
                  Opcion(valor: "65536", nombre: "64K", nota: "Recommended: vision on the GPU, about 8 s per image"),
                  Opcion(valor: "98304", nombre: "96K", nota: "Not tested; vision moves to the CPU"),
-                 Opcion(valor: "131072", nombre: "128K", nota: "Tight on memory: close everything else. Vision on CPU, ~20 s")]
+                 Opcion(valor: "131072", nombre: "128K", nota: "Tight on memory: close everything else. Vision on CPU, ~20 s"),
+                 Opcion(valor: "196608", nombre: "192K", nota: "Tested 20 Dec; KV spills to SSD"),
+                 Opcion(valor: "262144", nombre: "256K", nota: "Tested 20 Dec; KV spills to SSD")]
 let ESFUERZOS = [Opcion(valor: "off", nombre: "Off", nota: "Never reasons, whatever the client asks for"),
                  Opcion(valor: "low", nombre: "Low", nota: "Short reasoning by default"),
                  Opcion(valor: "high", nombre: "High", nota: "The default"),
@@ -73,7 +78,7 @@ func ejecutar(_ orden: String) async -> (Int32, String) {
 }
 
 func ordenArrancar(_ variables: String, _ motor: Motor = .llamacpp) -> String {
-    let modelo = variables.contains("MODELO=ista") ? "ista" : "ora"
+    let modelo = motor == .llamacpp ? "ora" : (variables.contains("MODELO=ora26") ? "ora26" : (variables.contains("MODELO=ista") ? "ista" : "ora"))
     return "cd \"\(RAIZ)\" && \(variables) nohup bash \"\(motor.guion(modelo))\" > \"\(motor.registro)\" 2>&1 < /dev/null &"
 }
 func ordenParar(_ motor: Motor = .llamacpp) -> String { "bash \"\(motor.guion("ora"))\" parar" }
@@ -143,7 +148,7 @@ func leer(arrancandoDesde: Date?) async -> Lectura {
     else if let m = orden.range(of: #"reasoning_effort\\?"\s*:\s*\\?"([a-z]+)"#, options: .regularExpression) {
         l.esfuerzo = String(orden[m]).components(separatedBy: CharacterSet.letters.inverted).filter { !$0.isEmpty }.last
     }
-    l.modelo = orden.contains("Ora-3.5bpw") ? "ora" : "ista"
+    l.modelo = orden.contains("2.6bpw") ? "ora26" : (orden.contains("Ora-3.5bpw") ? "ora" : "ista")
     l.vision = orden.contains("--mmproj ")
     l.visionGPU = orden.contains("--mmproj ") && !orden.contains("--no-mmproj-offload")
     l.spec = orden.contains("--spec-type")
@@ -178,7 +183,7 @@ func leerSplash(_ base: Lectura, _ pid: String) async -> Lectura {
     if let e = valor("--reasoning-effort") { l.esfuerzo = (e == "none" || e == "off") ? "off" : e }
     else if let e = valor("--default-reasoning-effort") { l.esfuerzo = e }
     if let m = orden.range(of: #"IQ\d_[A-Z]+"#, options: .regularExpression) { l.quant = String(orden[m]) }
-    l.modelo = orden.contains("Ora-GGUF") ? "ora" : "ista"
+    l.modelo = orden.contains("2.6bpw") ? "ora26" : (orden.contains("Ora-GGUF") ? "ora" : "ista")
     l.spec = true          // el borrador DFlash2 va siempre
     let (cod, _) = await pedir("/ready", puerto)
     if cod != 200 { l.estado = .cargando; return l }
@@ -216,12 +221,12 @@ final class Servidor: ObservableObject {
         guardar = simulada == nil
         let u = UserDefaults.standard
         modeloElegido = u.string(forKey: "modelo") ?? "ora"
-        let motorInicial = u.string(forKey: "motor") ?? "splash"
-        motorElegido = motorInicial
-        ctxElegido = u.string(forKey: "ctx") ?? (motorInicial == "splash" ? "98304" : "65536")
+        motorElegido = u.string(forKey: "motor") ?? "splash"
+        ctxElegido = u.string(forKey: "ctx") ?? "65536"
         esfuerzoElegido = u.string(forKey: "esfuerzo") ?? "high"
         visionElegida = u.object(forKey: "vision") as? Bool ?? true
         specElegida = u.object(forKey: "spec") as? Bool ?? true
+        if !MODELOS.contains(where: { $0.valor == modeloElegido }) { modeloElegido = "ora" }
         if let s = simulada { lectura = s; return }
         reloj = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
             Task { @MainActor in await self?.refrescar() }
@@ -242,6 +247,7 @@ final class Servidor: ObservableObject {
             if let s = l.spec, l.motor == .llamacpp { specElegida = s }
         }
         if modeloElegido == "ista" && !istaInstalado() && l.modelo != "ista" { modeloElegido = "ora" }
+        if modeloElegido == "ora26" && !ora26Instalado() && l.modelo != "ora26" { modeloElegido = "ora" }
         if l.estado != .cargando { primeraLectura = false }
         lectura = l
     }
@@ -250,7 +256,7 @@ final class Servidor: ObservableObject {
 
     var variables: String {
         var v = "CTX=\(ctxElegido) ESFUERZO=\(esfuerzoElegido)"
-        v += " MODELO=\(modeloElegido)"
+        if motor == .splash { v += " MODELO=\(modeloElegido)" }
         if !visionElegida { v += " VISION=0" }
         if !specElegida && motor == .llamacpp { v += " SPEC_N=0" }
         return v
@@ -259,7 +265,7 @@ final class Servidor: ObservableObject {
     var difiere: Bool {
         guard lectura.enMarcha else { return false }
         return (lectura.motor ?? motor) != motor
-            || (lectura.modelo ?? modeloElegido) != modeloElegido
+            || (lectura.modelo ?? modeloElegido) != (motor == .splash ? modeloElegido : "ora")
             || (lectura.ctx.map { String($0) } ?? ctxElegido) != ctxElegido
             || (lectura.esfuerzo ?? esfuerzoElegido) != esfuerzoElegido
             || (lectura.vision ?? visionElegida) != visionElegida
@@ -572,7 +578,7 @@ struct Panel: View {
 
     var subtitulo: String {
         switch l.estado {
-        case .parado: return "\(nombreModelo(s.modeloElegido)) · \(s.motor.nombre)"
+        case .parado: return "\(nombreModelo(s.motor == .splash ? s.modeloElegido : "ora")) · \(s.motor.nombre)"
         case .cargando: return "Loading the model…"
         case .listo, .trabajando:
             var t = nombreModelo(l.modelo) + " · " + (l.motor ?? s.motor).nombre
@@ -598,10 +604,10 @@ struct Panel: View {
     var notaContexto: String {
         guard s.motor == .splash else { return CONTEXTOS.first { $0.valor == s.ctxElegido }?.nota ?? "" }
         switch s.ctxElegido {
-        case "98304": return "Recommended for Splash on a 24 GB M4 Pro"
-        case "65536": return "64K context for shorter sessions"
-        case "131072": return "128K context for longer sessions"
-        default: return "32K can be tight for coding agents"
+        case "65536": return "The size benchmarked on 9 Dec"
+        case "131072": return "Same memory as 64K; starts fine, not benchmarked"
+        case "196608", "262144": return "Tested 20 Dec: cache reuse stays fast"
+        default: return "Not tested with Splash"
         }
     }
 
@@ -637,14 +643,14 @@ struct Panel: View {
             }
 
             if l.estado == .parado && l.memoria < 70 {
-                Aviso(icono: "exclamationmark.triangle.fill", texto: s.motor == .splash ? "Memory is low. Try MEM=13G from Terminal." : "Memory is low. Close some apps before starting.", color: Tema.ambar)
+                Aviso(icono: "exclamationmark.triangle.fill", texto: "Qwen4 needs about 70% of memory free. Close some apps or use “Free up & start”.", color: Tema.ambar)
             }
 
             // Opciones
             VStack(alignment: .leading, spacing: 7) {
                 Etiqueta(icono: "shippingbox", texto: "Model")
                 Segmentos(opciones: modelosDisponibles(), elegido: $s.modeloElegido, activo: l.estado != .parado ? l.modelo : nil)
-                Text(istaInstalado() ? (MODELOS.first { $0.valor == s.modeloElegido }?.nota ?? "") : "The only model installed (ISTA was retired)").font(.system(size: 10.5)).foregroundStyle(Tema.muyTenue).lineLimit(1)
+                Text(s.motor == .llamacpp ? "llama.cpp always runs Ora 3.5bpw" : (MODELOS.first { $0.valor == s.modeloElegido }?.nota ?? "")).font(.system(size: 10.5)).foregroundStyle(Tema.muyTenue).lineLimit(1)
             }
             VStack(alignment: .leading, spacing: 7) {
                 Etiqueta(icono: "cpu", texto: "Engine")
@@ -756,7 +762,7 @@ struct Qwen4App: App {
         if let i = args.firstIndex(of: "--accion"), args.count > i + 1 {
             // Tercer argumento opcional: llamacpp (por defecto) o splash.
             let m = Motor(rawValue: args.count > i + 3 ? args[i + 3] : (args.count > i + 2 && args[i + 1] == "parar" ? args[i + 2] : "llamacpp")) ?? .llamacpp
-            let orden = args[i + 1] == "parar" ? ordenParar(m) : ordenArrancar(args.count > i + 2 ? args[i + 2] : "CTX=\(m == .splash ? 98304 : 65536) ESFUERZO=high", m)
+            let orden = args[i + 1] == "parar" ? ordenParar(m) : ordenArrancar(args.count > i + 2 ? args[i + 2] : "CTX=65536 ESFUERZO=high", m)
             let sem = DispatchSemaphore(value: 0)
             Task.detached {
                 let t0 = Date()

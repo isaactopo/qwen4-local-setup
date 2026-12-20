@@ -19,10 +19,10 @@
 ## Cosas a tener en cuenta
 
 - El binario de Splash lleva firma local, sin notarizar. El proyecto publica versiones cada pocos días; este setup
-  fija la 1.8.2.
+  fija la 1.9.0.
 - La ficha de Ora pide llama.cpp b13045 o posterior. La b13033 también funcionó en las pruebas.
 - El proyector de visión BF16 es el que publica ISTA-DASLab; el F16 es de Unsloth y solo lo usa llama.cpp por encima
   de 64K, cuando el codificador pasa a la CPU.
-- La caché de prefijos de Splash puede ocupar hasta 32 GiB por caché. Al actualizar, la caché anterior puede seguir en disco. Se limita con `--max-cache-disk 16G` en `servir-splash.sh`.
+- La caché de prefijos de Splash puede ocupar hasta 32 GiB por caché. Al actualizar, la caché anterior puede seguir en disco. Se limita con `--max-cache-disk 16G` en `servir-splash.sh`. Para recortarla sin borrar lo útil está `~/models/limpiar-cache-splash.sh` (primero con `--dry-run`).
 - Un modelo local no puede usar conectores de cuentas en la nube (los de claude.ai, por ejemplo). Solo los MCP
   configurados en el propio cliente.

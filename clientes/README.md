@@ -18,8 +18,8 @@ ya tenga la persona; no sustituyen el archivo entero.
 
 ## Contexto
 
-Los ejemplos usan el perfil de Splash de 96K (98.304 tokens). Codex compacta a los 78.000 tokens.
-DeepSeek Harness declara 147.456 por su fórmula de compactación.
+Los ejemplos usan el perfil de Splash de 256K (262.144 tokens). Codex compacta a los 208.000 tokens.
+DeepSeek Harness declara 270.336 por su fórmula de compactación.
 
 Ningún cliente le pregunta al servidor cuánto contexto tiene. `~/models/ajustar-contexto.py` lo lee del servidor y lo
 escribe en todos; `servir-splash.sh` y `servir-qwen4-ora.sh` lo ejecutan solos al arrancar (`SINCRONIZAR=0` lo evita).
@@ -40,7 +40,7 @@ Las sesiones ya abiertas conservan el valor que leyeron: hay que abrir una nueva
   `supportsApplyPatchTool: false` y `multiAgentVersion: v1`. Publica los cambios con Codex cerrado. Si el modelo no
   sale en el selector, está oculto: `./bin/control picker set llamacpp/qwen4 show`.
 - **DeepSeek Harness:** el `contextWindow` que se declara no es el real, a propósito. Su compactación reserva siempre
-  65.536 + 8.192 tokens, así que se pone 0,75 × real + 73.728 (147.456 con 96K, 172.032 con 128K) para que compacte
+  65.536 + 8.192 tokens, así que se pone 0,75 × real + 73.728 (270.336 con 256K) para que compacte
   al 75 % del real. Lo calcula `ajustar-contexto.py`.
 - **Freehand:** los niveles de razonamiento van en `models.json` (`efforts`), porque el servidor de llama.cpp rechaza
   medium y max. Cada sesión guarda una copia de su conexión: una sesión vieja sigue apuntando a donde se creó.

@@ -2,12 +2,12 @@
 
 Setup probado para usar **Qwen4-35B-A3B** como modelo local de programación en un MacBook Pro M4 Pro de 24 GB:
 cuantización [Ora 3.5bpw](https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF) servida con
-[Splash 1.8.2](https://github.com/incoai/splash), con llama.cpp como respaldo y una app para la barra de menús.
+[Splash 1.9.0](https://github.com/incoai/splash), con llama.cpp como respaldo y una app para la barra de menús.
 
 Sirve una API compatible con OpenAI en `http://127.0.0.1:8091/v1`, modelo `qwen4`, con visión y herramientas.
 
 El perfil de uso diario reserva hasta **15 GiB para Metal**, admite dos solicitudes simultáneas y usa
-**96K de contexto** con razonamiento High. Tras cinco minutos sin actividad, Splash libera los pesos
+**256K de contexto** con razonamiento High. Tras cinco minutos sin actividad, Splash libera los pesos
 y vuelve a cargarlos en la siguiente petición.
 
 | Prueba en un M4 Pro de 24 GB | Resultado |
@@ -38,11 +38,11 @@ Si vas a pedirle a un agente que lo monte, dale `AGENTS.md`: tiene los pasos, la
 
 Con el servidor parado, ejecuta `bash instalar.sh` desde la copia actualizada del repositorio. El instalador
 verifica los pesos que ya tienes y conserva los scripts distintos con el sufijo `.antes-instalar`.
-Para recompilar el menú usa `--con-app`. La app conserva tus preferencias. Selecciona Splash, 96K y High
+Para recompilar el menú usa `--con-app`. La app conserva tus preferencias. Selecciona Splash, 256K y High
 para usar el perfil medido. Al cambiar de versión puede crearse una nueva caché de prefijos.
 
 Si necesitas más margen para otras aplicaciones, arranca con `MEM=13G bash ~/models/splash/servir-splash.sh`.
-El cambio solo se aplica a esa sesión. Los [ejemplos de clientes](clientes/README.md) usan 96K.
+El cambio solo se aplica a esa sesión. Los [ejemplos de clientes](clientes/README.md) usan 256K.
 
 ## Contenido
 
@@ -50,7 +50,7 @@ El cambio solo se aplica a esa sesión. Los [ejemplos de clientes](clientes/READ
 |---|---|
 | `AGENTS.md` | Guía paso a paso para un agente |
 | `instalar.sh`, `verificar.py` | Instalación con huellas SHA-256 y comprobación de texto, herramienta e imagen |
-| `scripts/` | Arranque con Splash, respaldo con llama.cpp, ajuste del contexto en los clientes y compilación de llama.cpp |
+| `scripts/` | Arranque con Splash, respaldo con llama.cpp, ajuste del contexto en los clientes, compilación de llama.cpp y limpieza de la caché de prefijos |
 | `app-menu/` | App de la barra de menús (SwiftUI): estado, modelo, motor, contexto y razonamiento |
 | `clientes/` | Cómo conectarlo a pi, OpenCode, Codex, DeepSeek Harness, Freehand y T3 Code |
 | `docs/` | Medidas, el benchmark nocturno (16 configuraciones y cuatro harness), problemas conocidos y la alternativa con ISTA IQ3_XXS |
