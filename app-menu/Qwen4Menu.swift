@@ -324,6 +324,21 @@ final class Servidor: ObservableObject {
         arrancandoDesde = Date()
     }
 
+    func borrarCache() async {
+        let carpeta = RAIZ + "/splash/prefix-cache"
+        let (_, tam) = await ejecutar("du -sh \"\(carpeta)\" 2>/dev/null | cut -f1")
+        let t = tam.trimmingCharacters(in: .whitespacesAndNewlines)
+        if t.isEmpty { mostrar("Prefix cache", "There is no cache to clear."); return }
+        guard confirmar("Clear Splash's prefix cache (\(t))",
+            "The next long conversation re-reads its whole prompt once, from 25 s to a few minutes; after that Splash refills the cache on its own.") else { return }
+        let (codigo, salida) = await ejecutar("bash \"\(RAIZ)/limpiar-cache-splash.sh\" --all")
+        if codigo == 0 {
+            mostrar("Cache cleared", "Freed \(t).")
+        } else {
+            mostrar("Cache not cleared", salida.trimmingCharacters(in: .whitespacesAndNewlines))
+        }
+    }
+
     func ajustarContexto() async {
         let (_, salida) = await ejecutar("/usr/bin/python3 -I \"\(RAIZ)/ajustar-contexto.py\"")
         mostrar("Client context", salida.trimmingCharacters(in: .whitespacesAndNewlines))
@@ -703,6 +718,8 @@ struct Panel: View {
             HStack(spacing: 2) {
                 BotonPie(icono: "arrow.triangle.2.circlepath", titulo: "Clients", desactivado: !l.enMarcha) { s.hacer("Syncing…") { await s.ajustarContexto() } }
                     .help("Sync the context of pi, OpenCode, Freehand, DeepSeek Harness and Codex to the server’s")
+                BotonPie(icono: "trash", titulo: "Cache", desactivado: l.estado != .parado || s.ocupado != nil) { s.hacer("Clearing…") { await s.borrarCache() } }
+                    .help(l.estado != .parado ? "Stop the server to clear its prefix cache" : "Clear Splash's prefix cache (the next long conversation re-reads once)")
                 BotonPie(icono: "doc.text.magnifyingglass", titulo: "Log") { NSWorkspace.shared.open(URL(fileURLWithPath: (l.motor ?? s.motor).registro)) }
                     .help("Open the server log")
                 BotonPie(icono: "book", titulo: "Guide") { NSWorkspace.shared.open(URL(fileURLWithPath: RAIZ + "/LEEME.md")) }

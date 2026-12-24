@@ -5,9 +5,11 @@
 # Uso: bash benchmarks/pasar.sh <carpeta-de-splash> <etiqueta> [ctx] [esfuerzo]
 #   bash benchmarks/pasar.sh ~/models/splash/splash-1.8.2-arm64-macos26 1.8.2 98304 high
 #   RAPIDO=1 bash benchmarks/pasar.sh <carpeta> <etiqueta>      # solo humo: lectura corta, 3 generaciones, visión
+#   PUERTO=8096 (otro puerto), EXTRA_SERVE="--expert-file-cache on" (flags extra para splash serve),
+#   LECTURAS=2000,40000 (tamaños objetivo de las lecturas en frío; por defecto 3400,40000)
 set -euo pipefail
 DIR_SPLASH="${1:?falta la carpeta de Splash}"; ETIQUETA="${2:?falta la etiqueta de versión}"
-CTX="${3:-98304}"; ESFUERZO="${4:-high}"; PUERTO=8094
+CTX="${3:-98304}"; ESFUERZO="${4:-high}"; PUERTO="${PUERTO:-8094}"
 export MEM="${MEM:-15G}" CONCURRENCIA="${CONCURRENCIA:-2}" INACTIVIDAD="${INACTIVIDAD:-5m}"
 AQUI="$(cd "$(dirname "$0")" && pwd)"; G="$HOME/models/gguf/Qwen4-35B-A3B-Ora-3.5bpw"
 T="$(mktemp -d)"; mkdir -p "$T/data" "$T/prefix-cache"; LOG="$T/servidor.log"
@@ -38,6 +40,7 @@ args=(serve --model oracomputing/Qwen4-35B-A3B-Ora-GGUF:3.5bpw
   --sampling-default temperature=0.6 --sampling-default top_p=0.95 --sampling-default top_k=20
   --default-reasoning-effort "$ESFUERZO"
   --mmproj "$G/mmproj-Qwen4-35B-A3B-BF16.gguf")
+if [ -n "${EXTRA_SERVE:-}" ]; then read -r -a extra <<< "$EXTRA_SERVE"; args+=("${extra[@]}"); fi
 arrancar() {
   nohup "$DIR_SPLASH/python/bin/python3" -s -u "$DIR_SPLASH/install/launcher.py" "${args[@]}" > "$LOG" 2>&1 < /dev/null &
   PID=$!
@@ -55,6 +58,8 @@ if ! arrancar; then
   exit 1
 fi
 EXTRA=""; [ "${RAPIDO:-0}" = "1" ] && EXTRA="--rapido"
-echo "Splash $ETIQUETA en marcha (ctx $CTX, esfuerzo $ESFUERZO). Batería en $SALIDA"
+[ -n "${LECTURAS:-}" ] && EXTRA="$EXTRA --lecturas $LECTURAS"
+echo "Splash $ETIQUETA en marcha en el $PUERTO (ctx $CTX, esfuerzo $ESFUERZO, concurrencia $CONCURRENCIA, extra: ${EXTRA_SERVE:-ninguno}). Batería en $SALIDA"
+grep -E "Routed experts|expert file cache|file cache" "$LOG" | head -3 || true
 "$DIR_SPLASH/python/bin/python3" -s -I "$AQUI/bateria.py" --puerto "$PUERTO" --modelo prueba --version-label "$ETIQUETA" --ctx "$CTX" --esfuerzo "$ESFUERZO" --salida "$SALIDA" $EXTRA
 echo "Hecho: $SALIDA"

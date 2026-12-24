@@ -1,5 +1,5 @@
 #!/bin/bash
-# Splash 1.9.0 con Qwen4-35B-A3B (desde el 20 de diciembre de 2026; antes 1.8.2, intacta en splash-1.8.2-arm64-macos26 como vuelta atrás). Desde el 10 de diciembre de 2026 (noche) sirve por defecto Ora 3.5bpw;
+# Splash 1.9.1 con Qwen4-35B-A3B (desde el 21 de diciembre de 2026; la 1.9.0 sigue intacta en splash-1.9.0-arm64-macos26 como vuelta atrás). --expert-file-cache queda en su valor por defecto (off): medido el 21 de diciembre, no mejora y gasta memoria libre. Desde el 10 de diciembre de 2026 (noche) sirve por defecto Ora 3.5bpw;
 # MODELO=ora26 sirve el Ora 2.6bpw (ver ~/models/resultados/RESUMEN-ora-26bpw.md); MODELO=ista, el IQ3_XXS retirado (ver ~/models/CONFIG-ISTA.md).
 # Desde el 10 de diciembre de 2026 escucha en el mismo puerto (8091) y con el mismo nombre de modelo (qwen4) que
 # llama.cpp (~/models/servir-qwen4.sh): los clientes tienen una sola entrada y solo puede haber un motor en marcha.
@@ -7,7 +7,7 @@
 #   bash ~/models/splash/servir-splash.sh parar    para el servidor del puerto
 # Variables: MODELO (ora, o ista), PUERTO (8091; otro puerto, por ejemplo 8092, sirve para medir sin tocar los clientes), MEM (15G), CTX (262144; también 128K), KV (nvfp4), VISION=0,
 #   ESFUERZO (high, low, xhigh, o off = no razona nunca), SINCRONIZAR=0 (no ajustar el contexto de los clientes).
-#   CONCURRENCIA (2), INACTIVIDAD (5m), EN_LINEA=1 para permitir consultar el Hub al arrancar.
+#   CONCURRENCIA (1 desde el 20 de diciembre: dos sesiones largas en paralelo se quitaban la memoria; 2 para paralelo con contextos cortos), INACTIVIDAD (5m), EN_LINEA=1 para permitir consultar el Hub al arrancar.
 # Lo demás se pasa a splash serve.
 set -euo pipefail
 R="$HOME/models/splash"
@@ -33,7 +33,7 @@ args=(serve --model "$ID"
   # Responde como «qwen4», igual que llama.cpp; «qwen4-splash» se acepta por las sesiones del 9 y 10 de diciembre.
   --served-model-name qwen4 --served-model-name qwen4-splash --announce-served-name --port "$PUERTO"
   --max-memory "${MEM:-15G}" --max-context "${CTX:-262144}" --kv-format "${KV:-nvfp4}"
-  --max-concurrent-requests "${CONCURRENCIA:-2}" --idle-release "${INACTIVIDAD:-5m}"
+  --max-concurrent-requests "${CONCURRENCIA:-1}" --idle-release "${INACTIVIDAD:-5m}"
   --persistent-cache --cache-dir "$R/prefix-cache"
   # El mismo muestreo que llama.cpp para las peticiones que no lo indican (Splash usaría temperatura 1,0).
   --sampling-default temperature=0.6 --sampling-default top_p=0.95 --sampling-default top_k=20)

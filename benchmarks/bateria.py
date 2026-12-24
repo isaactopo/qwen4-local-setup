@@ -20,7 +20,7 @@ a = argparse.ArgumentParser()
 a.add_argument("--puerto", type=int, default=8094); a.add_argument("--modelo", default="prueba")
 a.add_argument("--version-label", default="?"); a.add_argument("--ctx", type=int, default=98304)
 a.add_argument("--esfuerzo", default="high"); a.add_argument("--salida", required=True)
-a.add_argument("--rapido", action="store_true"); a.add_argument("--sin-banco", action="store_true"); a.add_argument("--sin-agente", action="store_true")
+a.add_argument("--rapido", action="store_true"); a.add_argument("--lecturas", default="3400,40000"); a.add_argument("--sin-banco", action="store_true"); a.add_argument("--sin-agente", action="store_true")
 a = a.parse_args(); P = a.puerto
 
 
@@ -81,7 +81,7 @@ def png_dos_colores(lado=256):
     return b"\x89PNG\r\n\x1a\n" + trozo(b"IHDR", struct.pack(">IIBBBBB", lado, lado, 8, 2, 0, 0, 0)) + trozo(b"IDAT", zlib.compress(fila * lado)) + trozo(b"IEND", b"")
 
 
-RES = {"suite": "qwen4-bateria-1", "fecha": time.strftime("%Y-%m-%d %H:%M:%S"), "splash_version": a.version_label, "ctx": a.ctx, "esfuerzo": a.esfuerzo, "puerto": P, "modelo": a.modelo, "memoria_antes": mem()}
+RES = {"suite": "qwen4-bateria-1", "fecha": time.strftime("%Y-%m-%d %H:%M:%S"), "splash_version": a.version_label, "ctx": a.ctx, "esfuerzo": a.esfuerzo, "puerto": P, "extra_serve": os.environ.get("EXTRA_SERVE", ""), "lecturas_objetivo": a.lecturas, "modelo": a.modelo, "memoria_antes": mem()}
 def guardar(): json.dump(RES, open(a.salida, "w"), indent=1, ensure_ascii=False)
 
 with urllib.request.urlopen("http://127.0.0.1:%d/status" % P, timeout=10) as respuesta:
@@ -96,7 +96,7 @@ while len(txt) < 200000: txt += txt  # el corpus puede ser corto; se repite para
 if a.rapido:
     objetivos = [3400]
 else:
-    objetivos = [3400, 40000]
+    objetivos = [int(x) for x in a.lecturas.split(",") if x.strip()]
 RES["lectura"] = []
 for objetivo in objetivos:
     pregunta = [{"role": "user", "content": "[bateria %s]\nLee esta documentación y resume en tres puntos qué cubre.\n\n%s" % (time.time(), txt[:int(objetivo * 3.75)])}]

@@ -19,7 +19,7 @@
 ## Cosas a tener en cuenta
 
 - El binario de Splash lleva firma local, sin notarizar. El proyecto publica versiones cada pocos días; este setup
-  fija la 1.9.0.
+  fija la 1.9.1.
 - La ficha de Ora pide llama.cpp b13045 o posterior. La b13033 también funcionó en las pruebas.
 - El proyector de visión BF16 es el que publica ISTA-DASLab; el F16 es de Unsloth y solo lo usa llama.cpp por encima
   de 64K, cuando el codificador pasa a la CPU.

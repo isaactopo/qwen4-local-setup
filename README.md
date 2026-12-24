@@ -2,11 +2,11 @@
 
 Setup probado para usar **Qwen4-35B-A3B** como modelo local de programación en un MacBook Pro M4 Pro de 24 GB:
 cuantización [Ora 3.5bpw](https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF) servida con
-[Splash 1.9.0](https://github.com/incoai/splash), con llama.cpp como respaldo y una app para la barra de menús.
+[Splash 1.9.1](https://github.com/incoai/splash), con llama.cpp como respaldo y una app para la barra de menús.
 
 Sirve una API compatible con OpenAI en `http://127.0.0.1:8091/v1`, modelo `qwen4`, con visión y herramientas.
 
-El perfil de uso diario reserva hasta **15 GiB para Metal**, admite dos solicitudes simultáneas y usa
+El perfil de uso diario reserva hasta **15 GiB para Metal**, atiende una solicitud a la vez y usa
 **256K de contexto** con razonamiento High. Tras cinco minutos sin actividad, Splash libera los pesos
 y vuelve a cargarlos en la siguiente petición.
 

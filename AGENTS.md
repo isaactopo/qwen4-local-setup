@@ -1,7 +1,7 @@
 # Guía para agentes: montar Qwen4 local en un Mac de 24 GB
 
 Este repositorio reproduce un setup concreto y probado: **Qwen4-35B-A3B, cuantización Ora 3.5bpw, servido con Splash
-1.9.0** en un MacBook Pro M4 Pro de 24 GB con macOS 27.2.1, con llama.cpp como respaldo. Todo se sirve en
+1.9.1** en un MacBook Pro M4 Pro de 24 GB con macOS 27.2.1, con llama.cpp como respaldo. Todo se sirve en
 `http://127.0.0.1:8091/v1` con el nombre de modelo `qwen4`, compatible con la API de OpenAI.
 
 Está pensado para un equipo **igual o parecido**: Apple silicon M3 o posterior, 24 GB de memoria, macOS 26.4 o
@@ -21,7 +21,7 @@ posterior y unos 45 GiB libres. Con otra memoria hay que cambiar los ajustes (ve
 ## Pasos
 
 1. **Requisitos.** `bash instalar.sh --solo-comprobar`. Si falla algo, explícaselo a la persona y no instales nada.
-2. **Instalar.** `bash instalar.sh` baja Splash (136 MiB), el borrador DFlash2 (754 MB), los pesos de Ora (27 GB) y
+2. **Instalar.** `bash instalar.sh` baja Splash (120 MiB), el borrador DFlash2 (754 MB), los pesos de Ora (27 GB) y
    los dos proyectores de visión (1,8 GB), todo a `~/models`, y copia los scripts. Tarda lo que tarde la descarga.
    - `--con-llama` compila además llama.cpp b13045 para el respaldo (necesita `git`, `cmake` y `ninja`).
    - `--con-app` compila la app de la barra de menús (necesita `swiftc`, es decir, Xcode).
@@ -56,7 +56,7 @@ número máximo de solicitudes simultáneas y el tiempo de espera antes de liber
 
 | Ruta | Qué es |
 |---|---|
-| `splash/splash-1.9.0-arm64-macos26/` | El runtime de Splash |
+| `splash/splash-1.9.1-arm64-macos26/` | El runtime de Splash |
 | `splash/splash` y `splash/servir-splash.sh` | Lanzador (fija dónde escribe Splash) y script de arranque |
 | `splash/hf/`, `splash/data/`, `splash/prefix-cache/` | Borrador, enlaces a los pesos y caché de prefijos (hasta 32 GiB por caché) |
 | `gguf/Qwen4-35B-A3B-Ora-3.5bpw/` | Los dos archivos del modelo y los dos proyectores de visión |
@@ -74,7 +74,7 @@ Fuera de `~/models`, Splash solo escribe `~/Library/Application Support/Splash` 
 |---|---|---|
 | `--max-memory` | 15G | El perfil más rápido en generación de los que arrancaron el 18 de diciembre. Mantuvo el 60 % de los expertos en memoria |
 | `--max-context` | 262144 | 256K en el servidor y los clientes. Probado el 20 de diciembre con un prompt de 232.069 tokens, y arranques a 512K |
-| `--max-concurrent-requests` | 2 | Limita las peticiones simultáneas. Las demás esperan en cola |
+| `--max-concurrent-requests` | 1 | Limita las peticiones simultáneas. Las demás esperan en cola |
 | `--idle-release` | 5m | Libera los pesos entre sesiones. La recarga medida tardó 1,01 s |
 | `--offline` | Ora | Usa el borrador local instalado. `EN_LINEA=1` permite consultar el Hub |
 | `--kv-format` | nvfp4 | KV de 4 bits, el formato con el que se entrenó Qwen4 |

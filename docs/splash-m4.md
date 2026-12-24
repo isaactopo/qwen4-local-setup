@@ -4,7 +4,7 @@
 
 ## Perfil de uso diario
 
-Arranca desde el menú Qwen4 o con `bash ~/models/splash/servir-splash.sh`. Splash 1.9.0 usa un presupuesto de 15 GiB para Metal, dos solicitudes simultáneas y 262.144 tokens de contexto (desde el 20 de diciembre de 2026; antes, 98.304 con la 1.8.2). Conserva la visión, DFlash2, KV nvfp4, los pesos originales de Ora y el puerto local 8091. El arranque utiliza la copia local del modelo y del borrador. El presupuesto de Metal excluye el resto de procesos del Mac.
+Arranca desde el menú Qwen4 o con `bash ~/models/splash/servir-splash.sh`. Splash 1.9.1 usa un presupuesto de 15 GiB para Metal, una solicitud a la vez (`CONCURRENCIA=2` admite dos) y 262.144 tokens de contexto (desde el 20 de diciembre de 2026; antes, 98.304 con la 1.8.2). Conserva la visión, DFlash2, KV nvfp4, los pesos originales de Ora y el puerto local 8091. El arranque utiliza la copia local del modelo y del borrador. El presupuesto de Metal excluye el resto de procesos del Mac.
 
 El perfil de uso diario cambia el razonamiento de Xhigh a High. El [banco nocturno](benchmark-nocturno.md) del 11 de diciembre mostró que Xhigh tardaba más en las tareas con agentes sin mejorar los aciertos en esa muestra. Las seis pruebas cortas por perfil no bastan para generalizar esa diferencia. Cada cliente conserva su propia elección si envía el nivel explícitamente. Sigue disponible Xhigh en el menú.
 
@@ -92,6 +92,12 @@ El swap no creció en ninguna (1,34 GiB antes y después): el KV que no cabe res
 SSD. La de 524.288 también arrancó (59 % de expertos) con un control de 45K a 757 tok/s, sin llenarla.
 Por eso el perfil diario quedó a 262.144 tokens: el tamaño de ventana no penaliza el mismo prompt, y las
 conversaciones largas continúan desde la caché sin releer.
+
+## Splash 1.9.1 (21 de diciembre de 2026)
+
+Misma lectura que la 1.9.0 y unos 6 % más de generación en este Mac. `--expert-file-cache` se queda apagado: no
+mejoró nada medible y gasta memoria libre. El diario atiende una solicitud a la vez, porque dos sesiones largas en
+paralelo se quitaban la memoria.
 
 ## Ajustes opcionales
 
