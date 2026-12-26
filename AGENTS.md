@@ -1,7 +1,7 @@
 # Guía para agentes: montar Qwen4 local en un Mac de 24 GB
 
 Este repositorio reproduce un setup concreto y probado: **Qwen4-35B-A3B, cuantización Ora 3.5bpw, servido con Splash
-1.9.1** en un MacBook Pro M4 Pro de 24 GB con macOS 27.2.1, con llama.cpp como respaldo. Todo se sirve en
+1.9.2** en un MacBook Pro M4 Pro de 24 GB con macOS 27.2.1, con llama.cpp como respaldo. Todo se sirve en
 `http://127.0.0.1:8091/v1` con el nombre de modelo `qwen4`, compatible con la API de OpenAI.
 
 Está pensado para un equipo **igual o parecido**: Apple silicon M3 o posterior, 24 GB de memoria, macOS 26.4 o
@@ -56,7 +56,7 @@ número máximo de solicitudes simultáneas y el tiempo de espera antes de liber
 
 | Ruta | Qué es |
 |---|---|
-| `splash/splash-1.9.1-arm64-macos26/` | El runtime de Splash |
+| `splash/splash-1.9.2-arm64-macos26/` | El runtime de Splash |
 | `splash/splash` y `splash/servir-splash.sh` | Lanzador (fija dónde escribe Splash) y script de arranque |
 | `splash/hf/`, `splash/data/`, `splash/prefix-cache/` | Borrador, enlaces a los pesos y caché de prefijos (hasta 32 GiB por caché) |
 | `gguf/Qwen4-35B-A3B-Ora-3.5bpw/` | Los dos archivos del modelo y los dos proyectores de visión |

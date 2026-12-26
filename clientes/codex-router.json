@@ -24,8 +24,8 @@
         "description": "Extended reasoning"
       }
     ],
-    "contextWindow": 262144,
-    "autoCompact": 78000,
+    "contextWindow": 131072,
+    "autoCompact": 104000,
     "inputModalities": [
       "text",
       "image"

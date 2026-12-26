@@ -2,7 +2,7 @@
 
 Setup probado para usar **Qwen4-35B-A3B** como modelo local de programación en un MacBook Pro M4 Pro de 24 GB:
 cuantización [Ora 3.5bpw](https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF) servida con
-[Splash 1.9.1](https://github.com/incoai/splash), con llama.cpp como respaldo y una app para la barra de menús.
+[Splash 1.9.2](https://github.com/incoai/splash), con llama.cpp como respaldo y una app para la barra de menús.
 
 Sirve una API compatible con OpenAI en `http://127.0.0.1:8091/v1`, modelo `qwen4`, con visión y herramientas.
 

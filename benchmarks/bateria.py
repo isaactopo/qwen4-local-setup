@@ -39,10 +39,10 @@ def mem():
 
 
 class Muestreador(threading.Thread):
-    def __init__(self): super().__init__(daemon=True); self.gpu = 0; self.swap = 0; self.libre = 100; self.parar = False
+    def __init__(self): super().__init__(daemon=True); self.gpu = 0; self.swap = 0; self.libre = 100; self.parar = False; self.muestras = []
     def run(self):
         while not self.parar:
-            m = mem()
+            m = mem(); self.muestras.append(dict(m, t=time.time()))
             if m["gpu_gb"] is not None: self.gpu = max(self.gpu, m["gpu_gb"])
             if m["swap_gb"] is not None: self.swap = max(self.swap, m["swap_gb"])
             if m["libre_pct"] is not None: self.libre = min(self.libre, m["libre_pct"])
@@ -83,6 +83,12 @@ def png_dos_colores(lado=256):
 
 RES = {"suite": "qwen4-bateria-1", "fecha": time.strftime("%Y-%m-%d %H:%M:%S"), "splash_version": a.version_label, "ctx": a.ctx, "esfuerzo": a.esfuerzo, "puerto": P, "extra_serve": os.environ.get("EXTRA_SERVE", ""), "lecturas_objetivo": a.lecturas, "modelo": a.modelo, "memoria_antes": mem()}
 def guardar(): json.dump(RES, open(a.salida, "w"), indent=1, ensure_ascii=False)
+def fase_mem(nombre, t0):
+    s = [m for m in mu.muestras if m["t"] >= t0]
+    if not s: return
+    RES.setdefault("memoria_fases", {})[nombre] = {"gpu_gb_max": max((m["gpu_gb"] for m in s if m["gpu_gb"] is not None), default=None),
+        "libre_min_pct": min((m["libre_pct"] for m in s if m["libre_pct"] is not None), default=None),
+        "swap_max_gb": max((m["swap_gb"] for m in s if m["swap_gb"] is not None), default=None), "muestras": len(s)}
 
 with urllib.request.urlopen("http://127.0.0.1:%d/status" % P, timeout=10) as respuesta:
     estado = json.load(respuesta)
@@ -98,12 +104,14 @@ if a.rapido:
 else:
     objetivos = [int(x) for x in a.lecturas.split(",") if x.strip()]
 RES["lectura"] = []
+_t = time.time()
 for objetivo in objetivos:
     pregunta = [{"role": "user", "content": "[bateria %s]\nLee esta documentación y resume en tres puntos qué cubre.\n\n%s" % (time.time(), txt[:int(objetivo * 3.75)])}]
     try: RES["lectura"].append(dict(pedir(pregunta, 256), objetivo=objetivo))
     except Exception as e: RES["lectura"].append({"objetivo": objetivo, "error": str(e)[:200]})
     guardar(); print("lectura", RES["lectura"][-1].get("ttft_s"), RES["lectura"][-1].get("lectura_tok_s"), flush=True)
 
+fase_mem("lectura", _t); _t = time.time()
 gens = []
 for i in range(3 if a.rapido else 60):
     try:
@@ -115,6 +123,7 @@ RES["generacion"] = {"n": len(_g), "tope": 600, "mediana": round(statistics.medi
                      "tokens_mediana": round(statistics.median(_tok), 1) if _tok else None, "tokens_min": min(_tok or [None]), "tokens_max": max(_tok or [None]),
                      "razona_mediana": round(statistics.median(_rz), 1) if _rz else None,
                      "fines": {f: sum(1 for g in gens if g.get("fin") == f) for f in set(g.get("fin") for g in gens if g.get("fin"))}, "detalle": gens}
+fase_mem("generacion", _t); _t = time.time()
 guardar(); print("generacion", RES["generacion"]["mediana"], flush=True)
 
 if not a.rapido and not a.sin_banco:
@@ -136,6 +145,7 @@ if not a.rapido and not a.sin_banco:
         except Exception: pass
         if not t: fila["error"] = o[-600:]
         RES["banco"][nivel] = fila; guardar(); print("banco", nivel, fila["resueltas"], "/", len(t), flush=True)
+    fase_mem("banco", _t); _t = time.time()
     RES["banco"]["tokens_salida_total"] = sum((RES["banco"].get(n) or {}).get("tokens_salida") or 0 for n in ("facil", "dificil"))
 
 if not a.rapido and not a.sin_agente:
@@ -150,7 +160,7 @@ if not a.rapido and not a.sin_agente:
             ag["relecturas"] = sum(1 for x in F[1:] if x["tipo"] != "aparte" and x["ttft_s"] > 10)
         except Exception as e: ag["error_detalle"] = str(e)
     else: ag["error"] = o[-500:]
-    RES["agente"] = ag; guardar(); print("agente", ag.get("peticiones"), ag.get("total_s"), flush=True)
+    RES["agente"] = ag; fase_mem("agente", _t); _t = time.time(); guardar(); print("agente", ag.get("peticiones"), ag.get("total_s"), flush=True)
 
 try:
     img = "data:image/png;base64," + base64.b64encode(png_dos_colores()).decode()
@@ -158,6 +168,7 @@ try:
     t = (r.get("texto") or "").lower()
     RES["vision"] = {"correcta": ("rojo" in t or "roja" in t or "red" in t) and ("azul" in t or "blue" in t), "ttft_s": r.get("ttft_s"), "total_s": r.get("total_s"), "respuesta": t[:160]}
 except Exception as e: RES["vision"] = {"error": str(e)[:200]}
+fase_mem("vision", _t)
 mu.parar = True; time.sleep(3)
 RES["memoria_max"] = {"gpu_gb": mu.gpu, "libre_min_pct": mu.libre, "swap_max_gb": mu.swap}; RES["memoria_despues"] = mem()
 guardar(); print("guardado en", a.salida, flush=True)

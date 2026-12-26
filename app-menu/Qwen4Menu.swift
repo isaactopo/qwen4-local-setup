@@ -48,6 +48,13 @@ let ESFUERZOS = [Opcion(valor: "off", nombre: "Off", nota: "Never reasons, whate
                  Opcion(valor: "high", nombre: "High", nota: "The default"),
                  Opcion(valor: "xhigh", nombre: "Xhigh", nota: "Long reasoning by default")]
 
+func formatoTamano(_ kb: Double) -> String {
+    if kb < 1024 { return "Empty" }
+    let gb = kb / 1_048_576
+    if gb < 1 { return String(format: "%.0f MB", kb / 1024) }
+    return String(format: gb < 10 ? "%.1f GB" : "%.0f GB", gb)
+}
+
 func contextoCorto(_ n: Int) -> String { n % 1024 == 0 ? "\(n / 1024)K" : "\(n)" }
 func decimal(_ x: Double) -> String { String(format: "%.1f", x) }
 
@@ -212,6 +219,9 @@ final class Servidor: ObservableObject {
     @Published var visionElegida: Bool { didSet { if guardar { UserDefaults.standard.set(visionElegida, forKey: "vision") } } }
     @Published var specElegida: Bool { didSet { if guardar { UserDefaults.standard.set(specElegida, forKey: "spec") } } }
     @Published var alIniciar = SMAppService.mainApp.status == .enabled
+    @Published var tamCache: String? = nil        // lo que ocupa la caché de prefijos del diario, ya formateado
+    @Published var versionSplash: String? = nil   // la versión a la que apunta el lanzador del diario
+    private var vueltasCache = 0
     private var arrancandoDesde: Date? = nil
     private var primeraLectura = true
     private var reloj: Timer? = nil
@@ -227,7 +237,16 @@ final class Servidor: ObservableObject {
         visionElegida = u.object(forKey: "vision") as? Bool ?? true
         specElegida = u.object(forKey: "spec") as? Bool ?? true
         if !MODELOS.contains(where: { $0.valor == modeloElegido }) { modeloElegido = "ora" }
-        if let s = simulada { lectura = s; return }
+        if let s = simulada {
+            lectura = s; versionSplash = leerVersionSplash()
+            // En la captura no hay refresco: se mide la caché de forma síncrona.
+            let pr = Process(); pr.executableURL = URL(fileURLWithPath: "/usr/bin/du"); pr.arguments = ["-sk", RAIZ + "/splash/prefix-cache"]
+            let tubo = Pipe(); pr.standardOutput = tubo; pr.standardError = FileHandle.nullDevice
+            if (try? pr.run()) != nil { pr.waitUntilExit()
+                let txt = String(decoding: tubo.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+                if let k = Double(txt.split(separator: "\t").first ?? "") { tamCache = formatoTamano(k) } }
+            return
+        }
         reloj = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
             Task { @MainActor in await self?.refrescar() }
         }
@@ -250,6 +269,22 @@ final class Servidor: ObservableObject {
         if modeloElegido == "ora26" && !ora26Instalado() && l.modelo != "ora26" { modeloElegido = "ora" }
         if l.estado != .cargando { primeraLectura = false }
         lectura = l
+        versionSplash = leerVersionSplash()
+        if vueltasCache % 5 == 0 { await medirCache() }
+        vueltasCache += 1
+    }
+
+    // La versión sale de la carpeta a la que apunta el lanzador (~/models/splash/splash), que es lo que arranca el diario.
+    func leerVersionSplash() -> String? {
+        guard let texto = try? String(contentsOfFile: RAIZ + "/splash/splash", encoding: .utf8),
+              let r = texto.range(of: #"splash-([0-9]+\.[0-9]+\.[0-9]+)-arm64"#, options: .regularExpression) else { return nil }
+        return String(texto[r]).replacingOccurrences(of: "splash-", with: "").replacingOccurrences(of: "-arm64", with: "")
+    }
+
+    func medirCache() async {
+        let (_, kb) = await ejecutar("du -sk \"\(RAIZ)/splash/prefix-cache\" 2>/dev/null | cut -f1")
+        guard let k = Double(kb.trimmingCharacters(in: .whitespacesAndNewlines)) else { tamCache = nil; return }
+        tamCache = formatoTamano(k)
     }
 
     var motor: Motor { Motor(rawValue: motorElegido) ?? .llamacpp }
@@ -332,6 +367,7 @@ final class Servidor: ObservableObject {
         guard confirmar("Clear Splash's prefix cache (\(t))",
             "The next long conversation re-reads its whole prompt once, from 25 s to a few minutes; after that Splash refills the cache on its own.") else { return }
         let (codigo, salida) = await ejecutar("bash \"\(RAIZ)/limpiar-cache-splash.sh\" --all")
+        await medirCache()
         if codigo == 0 {
             mostrar("Cache cleared", "Freed \(t).")
         } else {
@@ -591,12 +627,17 @@ struct Panel: View {
 
     var l: Lectura { s.lectura }
 
+    func nombreMotor(_ m: Motor) -> String {
+        guard m == .splash, let v = s.versionSplash else { return m.nombre }
+        return "Splash \(v)"
+    }
+
     var subtitulo: String {
         switch l.estado {
-        case .parado: return "\(nombreModelo(s.motor == .splash ? s.modeloElegido : "ora")) · \(s.motor.nombre)"
+        case .parado: return "\(nombreModelo(s.motor == .splash ? s.modeloElegido : "ora")) · \(nombreMotor(s.motor))"
         case .cargando: return "Loading the model…"
         case .listo, .trabajando:
-            var t = nombreModelo(l.modelo) + " · " + (l.motor ?? s.motor).nombre
+            var t = nombreModelo(l.modelo) + " · " + nombreMotor(l.motor ?? s.motor)
             if let e = l.esfuerzo { t += e == "off" ? " · no reasoning" : " · \(e)" }
             return t
         }
@@ -718,8 +759,8 @@ struct Panel: View {
             HStack(spacing: 2) {
                 BotonPie(icono: "arrow.triangle.2.circlepath", titulo: "Clients", desactivado: !l.enMarcha) { s.hacer("Syncing…") { await s.ajustarContexto() } }
                     .help("Sync the context of pi, OpenCode, Freehand, DeepSeek Harness and Codex to the server’s")
-                BotonPie(icono: "trash", titulo: "Cache", desactivado: l.estado != .parado || s.ocupado != nil) { s.hacer("Clearing…") { await s.borrarCache() } }
-                    .help(l.estado != .parado ? "Stop the server to clear its prefix cache" : "Clear Splash's prefix cache (the next long conversation re-reads once)")
+                BotonPie(icono: "trash", titulo: s.tamCache ?? "Cache", desactivado: l.estado != .parado || s.ocupado != nil || s.tamCache == "Empty") { s.hacer("Clearing…") { await s.borrarCache() } }
+                    .help(l.estado != .parado ? "Splash's prefix cache: \(s.tamCache ?? "?"). Stop the server to clear it" : "Clear Splash's prefix cache (\(s.tamCache ?? "?")); the next long conversation re-reads once")
                 BotonPie(icono: "doc.text.magnifyingglass", titulo: "Log") { NSWorkspace.shared.open(URL(fileURLWithPath: (l.motor ?? s.motor).registro)) }
                     .help("Open the server log")
                 BotonPie(icono: "book", titulo: "Guide") { NSWorkspace.shared.open(URL(fileURLWithPath: RAIZ + "/LEEME.md")) }

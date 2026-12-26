@@ -6,7 +6,9 @@ Lee n_ctx de http://127.0.0.1:PUERTO/props y lo escribe, solo si cambia, en:
   - OpenCode        ~/.config/opencode/opencode.json    (llamacpp/qwen4 -> limit.context)
   - Freehand        ~/.freehand/config.json, models.json y sessions/*/config.json (conexiones al puerto)
   - DeepSeek Harness ~/.dsh/profiles/desktop/cordis.patch.yml (contextWindow = 0,75 x contexto + 73.728)
-  - Codex           ~/.codex/codex-router/user-models.json (contextWindow y autoCompact = 0,79 x contexto),
+  - Codex           ~/.codex/codex-router/user-models.json (contextWindow y autoCompact = 0,79 x contexto;
+                    Codex lleva tope propio de 131072 aunque el servidor tenga más: sus sesiones de
+                    herramientas no necesitan crecer hasta 208K para rendir bien),
                     y publica el catálogo; solo si no hay sesiones de Codex abiertas, porque reinicia el router.
 
 Uso: ajustar-contexto.py [--puerto 8091] [--comprobar] [--sin-codex]
@@ -130,16 +132,19 @@ um = H / ".codex/codex-router/user-models.json"
 if um.exists() and not a.sin_codex:
     d = json.loads(um.read_text(encoding="utf-8"))
     e = next((m for m in d.get("models", []) if m.get("slug") == PROV + "/" + MOD), None)
-    compacta = int(N * 0.7935 / 1000) * 1000
-    if e and (e.get("contextWindow") != N or e.get("autoCompact") != compacta):
+    # Tope solo para Codex: el servidor puede declarar 262144, pero una sesión de herramientas que
+    # crece hasta ~208K antes de compactar se vuelve lenta y repetitiva paso a paso.
+    N_CODEX = min(N, 131072)
+    compacta = int(N_CODEX * 0.7935 / 1000) * 1000
+    if e and (e.get("contextWindow") != N_CODEX or e.get("autoCompact") != compacta):
         abiertas = subprocess.run(["pgrep", "-f", r"codex( |$)|Codex.app/Contents/MacOS"], capture_output=True, text=True).stdout.split()
         if abiertas:
             avisos.append("Codex: tiene %s y el servidor %d, pero hay %d procesos de Codex abiertos y publicar el cambio reinicia "
                           "codex-router. Ciérralo y ejecuta: python3 ~/models/ajustar-contexto.py" % (e.get("contextWindow"), N, len(abiertas))
                           + ("  ¡OJO! Codex cree que hay MÁS contexto del que hay: sus peticiones largas fallarán." if e.get("contextWindow", 0) > N else ""))
         else:
-            cambios.append("Codex: contexto %s -> %d, compacta a los %d" % (e.get("contextWindow"), N, compacta))
-            e["contextWindow"] = N; e["autoCompact"] = compacta
+            cambios.append("Codex: contexto %s -> %d, compacta a los %d" % (e.get("contextWindow"), N_CODEX, compacta))
+            e["contextWindow"] = N_CODEX; e["autoCompact"] = compacta
             guardar(um, json.dumps(d, indent=2, ensure_ascii=False) + "\n")
             if not a.comprobar:
                 # codex-router pide a OpenAI la lista de modelos con el Codex que encuentra, y OpenAI la filtra por

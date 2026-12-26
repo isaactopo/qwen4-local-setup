@@ -1,5 +1,5 @@
 #!/bin/sh
-# Splash 1.9.1 para Qwen4 en Apple Silicon (desde el 21 de diciembre de 2026). Vuelta atrás: la 1.9.0 y la 1.8.2 siguen intactas en sus carpetas.
+# Splash 1.9.2 para Qwen4 en Apple Silicon (desde el 26 de diciembre de 2026). Vuelta atrás: la 1.9.1, la 1.9.0 y la 1.8.2 siguen intactas en sus carpetas.
 # Todo lo que escribe queda en ~/models/splash, salvo los registros de servidores en marcha, que Splash guarda siempre
 # en ~/Library/Application Support/Splash/runtime.
 R="$HOME/models/splash"
@@ -7,4 +7,4 @@ export SPLASH_DATA_DIR="$R/data"
 export HF_HUB_CACHE="$R/hf"
 export HF_HUB_DISABLE_TELEMETRY=1
 export PYTHONDONTWRITEBYTECODE=1
-exec "$R/splash-1.9.1-arm64-macos26/python/bin/python3" -s -u "$R/splash-1.9.1-arm64-macos26/install/launcher.py" "$@"
+exec "$R/splash-1.9.2-arm64-macos26/python/bin/python3" -s -u "$R/splash-1.9.2-arm64-macos26/install/launcher.py" "$@"

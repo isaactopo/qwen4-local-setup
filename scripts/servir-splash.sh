@@ -1,5 +1,5 @@
 #!/bin/bash
-# Splash 1.9.1 con Qwen4-35B-A3B (desde el 21 de diciembre de 2026; la 1.9.0 sigue intacta en splash-1.9.0-arm64-macos26 como vuelta atrás). --expert-file-cache queda en su valor por defecto (off): medido el 21 de diciembre, no mejora y gasta memoria libre. Desde el 10 de diciembre de 2026 (noche) sirve por defecto Ora 3.5bpw;
+# Splash 1.9.2 con Qwen4-35B-A3B (desde el 26 de diciembre de 2026; la 1.9.1 sigue intacta en splash-1.9.1-arm64-macos26 como vuelta atrás). --expert-file-cache queda en su valor por defecto (off): medido el 21 de diciembre, no mejora y gasta memoria libre. Desde el 10 de diciembre de 2026 (noche) sirve por defecto Ora 3.5bpw;
 # MODELO=ora26 sirve el Ora 2.6bpw (ver ~/models/resultados/RESUMEN-ora-26bpw.md); MODELO=ista, el IQ3_XXS retirado (ver ~/models/CONFIG-ISTA.md).
 # Desde el 10 de diciembre de 2026 escucha en el mismo puerto (8091) y con el mismo nombre de modelo (qwen4) que
 # llama.cpp (~/models/servir-qwen4.sh): los clientes tienen una sola entrada y solo puede haber un motor en marcha.

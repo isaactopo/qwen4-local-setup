@@ -4,7 +4,7 @@
 
 ## Perfil de uso diario
 
-Arranca desde el menú Qwen4 o con `bash ~/models/splash/servir-splash.sh`. Splash 1.9.1 usa un presupuesto de 15 GiB para Metal, una solicitud a la vez (`CONCURRENCIA=2` admite dos) y 262.144 tokens de contexto (desde el 20 de diciembre de 2026; antes, 98.304 con la 1.8.2). Conserva la visión, DFlash2, KV nvfp4, los pesos originales de Ora y el puerto local 8091. El arranque utiliza la copia local del modelo y del borrador. El presupuesto de Metal excluye el resto de procesos del Mac.
+Arranca desde el menú Qwen4 o con `bash ~/models/splash/servir-splash.sh`. Splash 1.9.2 usa un presupuesto de 15 GiB para Metal, una solicitud a la vez (`CONCURRENCIA=2` admite dos) y 262.144 tokens de contexto (desde el 20 de diciembre de 2026; antes, 98.304 con la 1.8.2). Conserva la visión, DFlash2, KV nvfp4, los pesos originales de Ora y el puerto local 8091. El arranque utiliza la copia local del modelo y del borrador. El presupuesto de Metal excluye el resto de procesos del Mac.
 
 El perfil de uso diario cambia el razonamiento de Xhigh a High. El [banco nocturno](benchmark-nocturno.md) del 11 de diciembre mostró que Xhigh tardaba más en las tareas con agentes sin mejorar los aciertos en esa muestra. Las seis pruebas cortas por perfil no bastan para generalizar esa diferencia. Cada cliente conserva su propia elección si envía el nivel explícitamente. Sigue disponible Xhigh en el menú.
 
@@ -98,6 +98,29 @@ conversaciones largas continúan desde la caché sin releer.
 Misma lectura que la 1.9.0 y unos 6 % más de generación en este Mac. `--expert-file-cache` se queda apagado: no
 mejoró nada medible y gasta memoria libre. El diario atiende una solicitud a la vez, porque dos sesiones largas en
 paralelo se quitaban la memoria.
+
+## Splash 1.9.2 (26 de diciembre de 2026)
+
+Dos pasadas de la batería canónica con el perfil de uso diario (15 GiB, 262.144, KV nvfp4, high, una solicitud,
+visión) y caché vacía, frente a la pasada de la 1.9.1 del 21 de diciembre:
+
+| Medida | 1.9.1 | 1.9.2 (dos pasadas) |
+|---|---:|---:|
+| Expertos en memoria | 62 % | 71 % |
+| Lectura, 2.606 / 43.704 tokens | 766 / 761 tok/s | 804–806 / 798 tok/s |
+| Generación, mediana de 60 | 102,9 tok/s | 138,2 / 142,4 tok/s |
+| Banco de 12 tareas | 12/12, 284 s | 12/12, 247 / 258 s |
+| Sesión de 25 turnos sin el primer turno | 87,4 s | 77,4 / 75,4 s |
+| Pico de memoria GPU del sistema | 14,41 GiB | 14,57 / 14,07 GiB |
+
+- La 1.9.2 dedica a expertos la memoria del codificador de visión mientras no llega una imagen, y la reserva para
+  peticiones largas mientras ninguna la usa. De ahí el 71 % y la generación más rápida, sin más memoria.
+- En las dos pasadas, el primer turno de la sesión de 25 turnos releyó en frío su prompt (21,8 y 22,1 s) tras las
+  12 tareas del banco; en la 1.9.1 venía de la caché. Una prueba aparte con caché vacía dio la misma reutilización
+  en las dos versiones: una conversación nueva con el mismo prompt de sistema reutilizó 16.448 tokens en 0,1 s.
+- La caché persistente arranca en frío una vez al pasar a la 1.9.2. Las sesiones de Codex compactadas por la 1.9.2
+  necesitan la 1.9.2 o posterior para retomarse.
+- La batería guarda desde esta versión los picos de memoria por fase (`memoria_fases`).
 
 ## Ajustes opcionales
 

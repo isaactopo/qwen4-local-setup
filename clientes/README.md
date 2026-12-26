@@ -18,7 +18,8 @@ ya tenga la persona; no sustituyen el archivo entero.
 
 ## Contexto
 
-Los ejemplos usan el perfil de Splash de 256K (262.144 tokens). Codex compacta a los 208.000 tokens.
+Los ejemplos usan el perfil de Splash de 256K (262.144 tokens). Codex lleva un tope propio de 131.072 y compacta a
+los 104.000: sus sesiones de herramientas se vuelven lentas y repetitivas si crecen hasta 208.000 antes de compactar.
 DeepSeek Harness declara 270.336 por su fórmula de compactación.
 
 Ningún cliente le pregunta al servidor cuánto contexto tiene. `~/models/ajustar-contexto.py` lo lee del servidor y lo
